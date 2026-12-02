@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuliranje · Jelovnik</title>
+<meta name="description" content="Fuliranje 2026. na Strossmayerovom trgu: deset kućica, zagrebačka klasika u novom kaputu, program za danas i prognoza za tri dana. 25. 11. 2026. – 7. 1. 2027.">
+<meta name="theme-color" content="#163a2d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sukno:#163a2d;
+  --sukno-2:#0f2b21;
+  --sukno-3:#1d4a3a;
+  --zlato:#d2aa55;
+  --zlato-2:#ecd291;
+  --papir:#e2e9da;
+  --papir-2:#d3dec9;
+  --papir-3:#c4d1b9;
+  --tinta:#1c2a5f;
+  --tinta-2:#46527f;
+  --pecat:#b3302a;
+  --didot:"Bodoni Moda",Didot,"Bodoni 72",serif;
+  --pisaci:"Courier Prime","Courier New",monospace;
+  --pero:"Pinyon Script","Snell Roundhand",cursive;
+  --van:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:72px;scrollbar-color:var(--sukno-3) var(--papir-2)}
+body{background:var(--papir);color:var(--tinta);font-family:var(--pisaci);font-size:16.5px;line-height:1.6}
+::selection{background:var(--pecat);color:var(--papir)}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px dashed var(--pecat);outline-offset:3px;border-radius:2px}
+.sukno :focus-visible{outline-color:var(--zlato-2)}
+img,svg{display:block}
+
+/* tekstura sukna i papira */
+.sukno{background-color:var(--sukno);color:var(--zlato);
+  background-image:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px),
+    radial-gradient(120% 90% at 50% 40%,transparent 50%,rgba(0,0,0,.35));}
+.papir{background-color:var(--papir);
+  background-image:radial-gradient(rgba(28,42,95,.045) 1px,transparent 1.2px);background-size:5px 5px}
+.foil{color:var(--zlato);text-shadow:0 1px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,236,180,.18)}
+
+/* pečat */
+.pecat{display:inline-flex;align-items:center;gap:.5em;font-family:var(--pisaci);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--pecat);border:2px solid currentColor;border-radius:5px;padding:.35em .7em .3em;line-height:1.15;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ===== traka (nakon korica) ===== */
+.traka{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(16px,3vw,40px);transform:translateY(-110%);transition:transform .5s var(--van);border-bottom:1px solid rgba(210,170,85,.35)}
+.traka.vidljiva{transform:none}
+.traka .ime{font-family:var(--pero);font-size:34px;line-height:1;text-decoration:none}
+.traka nav{display:flex;gap:2px;align-items:center}
+.traka nav a{font-size:13px;text-decoration:none;padding:8px 10px;border-radius:3px;color:var(--zlato-2)}
+.traka nav a:hover{background:rgba(210,170,85,.12)}
+@media (max-width:860px){.traka nav a{display:none}}
+
+/* ===== KORICE ===== */
+.korice{position:relative;height:230vh}
+.sidro{position:absolute;left:0;top:calc(130vh + 72px);width:1px;height:1px}
+.pozornica{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:2200px;perspective-origin:0% 50%}
+.prva-stranica{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(80px,12vh,120px) clamp(20px,6vw,96px) 48px}
+.korica{position:absolute;inset:0;transform-origin:0% 50%;transform-style:preserve-3d;will-change:transform}
+.korica .lice,.korica .nalicje{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.korica .nalicje{transform:rotateY(180deg);background:repeating-linear-gradient(90deg,var(--pecat) 0 34px,#efe9df 34px 68px)}
+.korica .nalicje::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 30%)}
+.lice{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(70px,10vh,110px) 20px clamp(24px,4vh,44px)}
+.lice::before{content:"";position:absolute;inset:clamp(12px,2vw,26px);border:1.5px solid rgba(210,170,85,.55);outline:1px solid rgba(210,170,85,.3);outline-offset:-7px;pointer-events:none}
+.lice::after{content:"";position:absolute;left:0;top:0;bottom:0;width:clamp(10px,1.6vw,22px);background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,.05) 60%,rgba(255,255,255,.05));pointer-events:none}
+.luk{width:clamp(92px,11vw,130px);height:auto;margin-bottom:6px}
+.lice .mjesto{font-family:var(--didot);font-size:clamp(12px,1.3vw,14px);letter-spacing:.32em;text-transform:uppercase;color:var(--zlato-2);opacity:.9;margin-bottom:clamp(14px,3vh,30px)}
+.lice h1{font-family:var(--pero);font-weight:400;font-size:clamp(84px,14vw,184px);line-height:.95;margin:0 0 clamp(18px,4vh,40px);letter-spacing:0}
+.lice .jelovnik{font-family:var(--didot);font-weight:500;font-size:clamp(17px,2vw,24px);letter-spacing:.5em;text-transform:uppercase;padding-left:.5em;display:flex;align-items:center;gap:18px}
+.lice .jelovnik::before,.lice .jelovnik::after{content:"";width:clamp(28px,6vw,70px);height:1px;background:currentColor;opacity:.6}
+.lice .datum{font-family:var(--didot);font-style:italic;font-size:clamp(16px,1.8vw,20px);margin-top:14px;color:var(--zlato-2)}
+.lice .pecat{position:absolute;right:clamp(28px,8vw,140px);top:clamp(70px,16vh,170px);transform:rotate(-8deg);font-size:clamp(12px,1.2vw,14px);color:#f3806f;background:rgba(15,43,33,.4)}
+.lice .pecat small{display:block;font-weight:400;letter-spacing:.04em;text-transform:none;font-size:.92em}
+@media (max-width:700px){.lice .pecat{position:relative;right:auto;top:auto;margin-top:18px}}
+.sadrzaj{margin-top:clamp(18px,4vh,40px);width:min(420px,84vw);list-style:none;font-family:var(--didot);font-size:clamp(15px,1.5vw,17px);text-align:left}
+.sadrzaj li a{display:flex;align-items:baseline;gap:8px;text-decoration:none;padding:3px 0;color:var(--zlato-2)}
+.sadrzaj li a::after{content:"";order:2;flex:1;border-bottom:1.5px dotted rgba(210,170,85,.55);transform:translateY(-4px)}
+.sadrzaj li a span{order:3;font-style:italic;color:var(--zlato)}
+.sadrzaj li a:hover{color:#fff4d2}
+.ploca{margin-top:clamp(18px,3.5vh,32px);display:inline-flex;align-items:center;gap:12px;padding:14px 26px;background:var(--zlato);color:var(--sukno-2);font-family:var(--didot);font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,245,210,.6),inset 0 -2px 0 rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.35);transition:transform .25s var(--van),background .2s}
+.ploca:hover{background:var(--zlato-2);transform:translateY(-1px)}
+.ploca:active{transform:translateY(1px)}
+.ploca svg{width:16px;height:16px}
+
+/* prva stranica: riječ domaćina */
+.rijec{max-width:760px;width:100%}
+.naslov{font-family:var(--pero);font-weight:400;font-size:clamp(54px,8vw,96px);line-height:1;color:var(--tinta);letter-spacing:0}
+.podnaslov{font-family:var(--didot);font-style:italic;font-size:clamp(18px,2vw,22px);color:var(--tinta-2);margin-top:clamp(14px,2vw,22px)}
+.rijec p.tekst{font-size:clamp(16px,1.6vw,18.5px);margin-top:24px;max-width:62ch;text-wrap:pretty}
+.rijec .zasto{margin-top:22px;padding-top:18px;border-top:1px dashed var(--tinta-2);font-size:15px;max-width:62ch;color:var(--tinta-2)}
+.rijec .zasto b{font-family:var(--didot);font-style:italic;font-weight:500;font-size:19px;color:var(--tinta)}
+.podnozje-stranice{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:26px;font-size:13.5px;text-transform:uppercase;letter-spacing:.06em}
+.podnozje-stranice span{display:inline-flex;gap:8px;align-items:baseline}
+.podnozje-stranice b{font-family:var(--didot);font-size:19px;letter-spacing:0;color:var(--pecat)}
+
+/* ===== JELOVNIK ===== */
+.poglavlje{position:relative;padding:clamp(80px,12vh,130px) clamp(16px,5vw,80px)}
+.unutra{max-width:1180px;margin:0 auto}
+.glava{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;border-bottom:2px solid var(--tinta);padding-bottom:18px}
+.glava p{max-width:36ch;font-size:15px;color:var(--tinta-2)}
+.filteri{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.filteri button{border:1.5px solid var(--tinta);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;letter-spacing:.04em;transition:background .2s,color .2s}
+.filteri button:hover{background:rgba(28,42,95,.08)}
+.filteri button[aria-pressed="true"]{background:var(--tinta);color:var(--papir)}
+.kucice{columns:2 440px;column-gap:clamp(32px,5vw,72px);column-rule:1px solid var(--papir-3);margin-top:20px}
+.kucica{break-inside:avoid;padding:22px 0 18px}
+.kucica[hidden]{display:none}
+.kucica h3{font-family:var(--didot);font-weight:700;font-size:clamp(22px,2.4vw,27px);letter-spacing:.06em;text-transform:uppercase;line-height:1.1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.kucica h3 .novo{font-family:var(--pisaci);font-size:11px;letter-spacing:.1em;padding:2px 6px;border-width:1.5px;transform:rotate(-4deg)}
+.kucica .potpis{font-family:var(--didot);font-style:italic;font-size:16.5px;color:var(--tinta-2);margin-top:2px}
+.jelo{display:grid;grid-template-columns:28px 1fr auto;column-gap:10px;align-items:start;padding:10px 0 4px}
+.jelo[hidden]{display:none}
+.kvacica{width:22px;height:22px;margin-top:3px;border:1.5px solid var(--tinta);border-radius:3px;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.kvacica svg{width:15px;height:15px;color:var(--papir);opacity:0;transform:scale(1.3);transition:opacity .16s,transform .16s var(--van)}
+.jelo.odabrano .kvacica{background:var(--pecat);border-color:var(--pecat)}
+.jelo.odabrano .kvacica svg{opacity:1;transform:none}
+.jelo .ime-jela{font-family:var(--didot);font-weight:500;font-size:19px;line-height:1.25;display:flex;align-items:baseline;gap:8px}
+.jelo .ime-jela::after{content:"";flex:1;min-width:20px;border-bottom:1.5px dotted var(--tinta-2);transform:translateY(-5px)}
+.jelo .cijena{font-weight:700;color:var(--pecat);font-size:16px;white-space:nowrap;padding-top:3px}
+.jelo .cijena.nema{color:var(--tinta-2);font-weight:400;font-style:italic;font-size:13px}
+.jelo .opis{grid-column:2 / 4;font-size:14.5px;line-height:1.45;color:var(--tinta-2);margin-top:2px;max-width:52ch}
+.jelo .klasika{display:inline-block;font-family:var(--pisaci);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--pecat);border:1px solid currentColor;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.jelo label{display:contents;cursor:pointer}
+.jelo input{position:absolute;opacity:0;width:1px;height:1px}
+.jelo input:focus-visible + .kvacica{outline:2px dashed var(--pecat);outline-offset:3px}
+.jelo:hover .kvacica{border-color:var(--pecat)}
+.napomena{font-size:13.5px;color:var(--tinta-2);margin-top:26px;padding-top:14px;border-top:1px dashed var(--tinta-2);max-width:80ch}
+.prazno{padding:30px 0;font-family:var(--didot);font-style:italic;font-size:19px}
+
+/* narudžbenica */
+.narudzbenica{position:fixed;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);z-index:45;width:min(340px,calc(100vw - 24px));background:#eef2e6;color:var(--tinta);box-shadow:0 18px 40px rgba(15,43,33,.35),0 2px 6px rgba(15,43,33,.2);transform:translateY(calc(100% + 60px));visibility:hidden;transition:transform .5s var(--van),visibility 0s .5s;font-size:14px}
+.narudzbenica.vidljiva{visibility:visible;transition:transform .5s var(--van),visibility 0s}
+.narudzbenica.vidljiva{transform:none}
+.narudzbenica::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:radial-gradient(circle at 6px 8px,#eef2e6 5px,transparent 5.5px) -1px 0/12px 8px repeat-x}
+.nar-glava{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px dashed var(--tinta-2);text-align:left}
+.nar-glava b{font-family:var(--pero);font-weight:400;font-size:30px;line-height:1}
+.nar-glava span{font-weight:700}
+.nar-glava svg{width:14px;height:14px;transition:transform .3s var(--van)}
+.narudzbenica[data-otvoreno="true"] .nar-glava svg{transform:rotate(180deg)}
+.nar-tijelo{max-height:0;overflow:auto;transition:max-height .4s var(--van)}
+.narudzbenica[data-otvoreno="true"] .nar-tijelo{max-height:min(52vh,420px)}
+.nar-tijelo ul{list-style:none;padding:8px 16px}
+.nar-tijelo li{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px dotted var(--papir-3)}
+.nar-tijelo li small{display:block;color:var(--tinta-2);font-size:12px}
+.nar-tijelo li .c{color:var(--pecat);font-weight:700}
+.nar-tijelo li button{width:26px;height:26px;display:grid;place-items:center;border-radius:3px;color:var(--tinta-2)}
+.nar-tijelo li button:hover{background:var(--papir-2);color:var(--pecat)}
+.nar-tijelo li button svg{width:12px;height:12px}
+.nar-ukupno{padding:10px 16px 14px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-top:2px solid var(--tinta)}
+.nar-ukupno b{font-family:var(--didot);font-size:21px;color:var(--pecat);white-space:nowrap}
+.nar-ukupno small{display:block;color:var(--tinta-2);font-size:12px}
+.nar-dno{padding:0 16px 14px;font-size:12.5px;color:var(--tinta-2);display:flex;justify-content:space-between;gap:10px}
+.nar-dno button{text-decoration:underline;text-underline-offset:.2em}
+
+/* ===== DANAS NA TRGU ===== */
+.danas .raspored{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);margin-top:36px;align-items:start}
+@media (max-width:900px){.danas .raspored{grid-template-columns:1fr}}
+.list{position:relative;background:#f3f5ee;padding:clamp(26px,4vw,44px) clamp(20px,3.4vw,40px) 30px;box-shadow:0 1px 0 var(--papir-3),0 16px 36px rgba(28,42,95,.16);transform:rotate(-.8deg)}
+.list .spajalica{position:absolute;top:-22px;left:38px;width:26px;height:70px;color:#8b93a6}
+.list .gore{display:flex;justify-content:space-between;align-items:start;gap:14px;flex-wrap:wrap}
+.list .gore .pecat{font-size:15px;transform:rotate(-3deg)}
+.list .gore .status{font-size:14px;text-align:right}
+.list .gore .status b{display:block;font-family:var(--didot);font-size:20px}
+.list h3{font-family:var(--didot);font-weight:700;font-size:clamp(28px,3.6vw,42px);line-height:1.08;margin-top:24px;text-wrap:balance}
+.list .vrsta{font-family:var(--didot);font-style:italic;font-size:18px;color:var(--tinta-2);margin-top:6px}
+.list p.opis{margin-top:14px;max-width:56ch}
+.list .bez-satnice{margin-top:18px;font-size:13px;color:var(--tinta-2);border-top:1px dashed var(--tinta-2);padding-top:12px}
+.sljedece{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline;background:var(--sukno);color:var(--zlato-2);padding:16px 18px}
+.sljedece .kad{font-family:var(--didot);font-weight:700;font-size:28px;color:var(--zlato);line-height:1;grid-row:span 2}
+.sljedece b{font-family:var(--didot);font-size:19px;color:#f6e9c4}
+.sljedece span{font-size:13.5px}
+.tjedan{list-style:none}
+.tjedan li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--papir-3);align-items:baseline}
+.tjedan li .d{font-family:var(--didot);font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.04em}
+.tjedan li .s{font-size:14.5px}
+.tjedan li .s b{font-family:var(--didot);font-weight:500;font-size:17.5px;display:block;line-height:1.2}
+.tjedan li.danas-je{position:relative}
+.tjedan li.danas-je .d{color:var(--pecat)}
+.tjedan li.danas-je .d::after{content:"";position:absolute;left:-10px;top:4px;width:62px;height:40px;border:2px solid var(--pecat);border-radius:50%;transform:rotate(-8deg);opacity:.8}
+.datumi{list-style:none;margin-top:26px}
+.datumi h4{font-family:var(--didot);font-style:italic;font-weight:500;font-size:20px;margin-bottom:6px}
+.datumi li{display:flex;gap:14px;padding:8px 0;border-bottom:1px dotted var(--tinta-2);font-size:14.5px}
+.datumi li .dd{font-weight:700;color:var(--pecat);min-width:58px}
+.datumi li.proslo{opacity:.45}
+
+/* ===== VRIJEME ===== */
+.vrijeme .dani{margin-top:12px}
+.dan{display:grid;grid-template-columns:minmax(140px,.9fr) 64px minmax(200px,1fr) minmax(0,1.6fr);gap:12px 28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--papir-3)}
+@media (max-width:760px){.dan{grid-template-columns:56px 1fr;gap:6px 16px}.dan .ikona{grid-row:span 3;align-self:start}.dan .kada{grid-column:2}.dan .temp,.dan .uz{grid-column:2}}
+.dan .kada b{display:block;font-family:var(--didot);font-weight:700;font-size:22px;line-height:1.1}
+.dan .kada span{font-size:13.5px;color:var(--tinta-2)}
+.dan .ikona{width:56px;height:56px;color:var(--tinta)}
+.dan .temp{font-family:var(--didot);font-size:30px;font-weight:500;line-height:1}
+.dan .temp small{display:block;font-family:var(--pisaci);font-size:13px;color:var(--tinta-2);margin-top:6px}
+.dan .uz{font-size:15px}
+.dan .uz i{font-family:var(--didot);font-size:18px;color:var(--pecat)}
+.dan.ucitava .temp,.dan.ucitava .uz{color:transparent;background:linear-gradient(90deg,var(--papir-2),var(--papir),var(--papir-2));background-size:200% 100%;animation:ucit 1.3s linear infinite;border-radius:3px}
+@keyframes ucit{to{background-position:-200% 0}}
+.izvor{font-size:12.5px;color:var(--tinta-2);margin-top:16px}
+
+/* ===== STRAŽNJE KORICE ===== */
+.straznje{padding:clamp(90px,14vh,150px) clamp(16px,5vw,80px) 36px;position:relative}
+.straznje::before{content:"";position:absolute;inset:clamp(12px,2vw,26px);border:1.5px solid rgba(210,170,85,.45);pointer-events:none}
+.straznje .unutra{position:relative}
+.dobar-tek{font-family:var(--pero);font-size:clamp(72px,12vw,170px);line-height:.95;text-align:center}
+.straznje .stupci{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:56px;color:var(--zlato-2);font-size:15px}
+@media (max-width:820px){.straznje .stupci{grid-template-columns:1fr}}
+.straznje h4{font-family:var(--didot);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--zlato);margin-bottom:10px}
+.straznje .stupci a{color:#f6e9c4}
+.straznje .kolofon{margin-top:60px;padding-top:16px;border-top:1px solid rgba(210,170,85,.35);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:rgba(236,210,145,.8)}
+
+@media (prefers-reduced-motion:reduce){
+  .korice{height:auto}
+  .pozornica{position:relative;height:auto;overflow:visible;perspective:none}
+  .korica{position:relative;height:100vh;height:100svh;transform:none!important}
+  .korica .nalicje{display:none}
+  .prva-stranica{position:relative}
+  .traka,.narudzbenica,.nar-tijelo,.kvacica svg{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="traka sukno" id="traka">
+  <a class="ime foil" href="#vrh" aria-label="Fuliranje, na vrh">Fuliranje</a>
+  <nav aria-label="Poglavlja">
+    <a href="#rijec">Riječ domaćina</a>
+    <a href="#jelovnik">Jelovnik</a>
+    <a href="#danas">Danas na Trgu</a>
+    <a href="#vrijeme">Vrijeme</a>
+    <a href="#dolazak">Kako do nas</a>
+  </nav>
+</header>
+
+<main>
+<!-- KORICE + RIJEČ DOMAĆINA -->
+<section class="korice" id="vrh" aria-label="Fuliranje, jelovnik">
+  <span class="sidro" id="rijec" aria-hidden="true"></span>
+  <div class="pozornica">
+    <div class="prva-stranica papir">
+      <div class="rijec">
+        <h2 class="naslov">Riječ domaćina</h2>
+        <p class="podnaslov">Božić kakav je nekad bio</p>
+        <p class="tekst">Svake zime Strossmayerov trg na šest tjedana postaje najdraži dnevni boravak grada. Ovo je četrnaesto Fuliranje: desetak kućica u kojima kuhaju chefovi, zagrebačka klasika u novom kaputu (a sarma ove godine i bez njega), retro vrtuljak, vatre za grijanje ruku i program svaki dan. U Trg se ulazi sa strane Zrinjevca, kroz prugasti luk.</p>
+        <p class="zasto"><b>Zašto Fuliranje?</b> Ime je posveta Ernestu Fuliru iz filma <i>Tko pjeva zlo ne misli</i>, a fulirati se na purgerskom znači prošetati se gradom i malo se pokazati.</p>
+        <div class="podnozje-stranice">
+          <span><b>44</b> dana</span>
+          <span><b>10</b> kućica</span>
+          <span>Ulaz <b>slobodan</b></span>
+          <span>Radnim danom <b>12–23</b></span>
+          <span>Vikendom <b>11–23</b></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="korica" id="korica">
+      <div class="lice sukno">
+        <svg class="luk foil" viewBox="0 0 120 92" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M10 90V44a50 40 0 0 1 100 0v46"/>
+          <path d="M24 90V46a36 28 0 0 1 72 0v44"/>
+          <g stroke-width="5" stroke-linecap="butt"><path d="M17 86v-8M17 66v-8M17 46v-6M103 86v-8M103 66v-8M103 46v-6"/><path d="M26 18l4 6M44 9l2 7M60 6v7M76 9l-2 7M94 18l-4 6"/></g>
+          <path d="M2 90h116" stroke-width="1.5"/>
+        </svg>
+        <p class="mjesto">Strossmayerov trg · Zagreb</p>
+        <h1 class="foil">Fuliranje</h1>
+        <p class="jelovnik foil">Jelovnik</p>
+        <p class="datum">14. izdanje · 25. 11. 2026. – 7. 1. 2027.</p>
+        <p class="pecat" id="pecatOtvoreno" role="status">Danas otvoreno<small>12–23 h</small></p>
+        <ol class="sadrzaj" aria-label="Sadržaj">
+          <li><a href="#rijec">Riječ domaćina<span>str. 1</span></a></li>
+          <li><a href="#jelovnik">Jelovnik, kućica po kućica<span>str. 2</span></a></li>
+          <li><a href="#danas">Danas na Trgu<span>str. 3</span></a></li>
+          <li><a href="#vrijeme">Vrijeme i preporuka<span>str. 4</span></a></li>
+          <li><a href="#dolazak">Kako do nas<span>str. 5</span></a></li>
+        </ol>
+        <a class="ploca" href="#jelovnik">Otvori jelovnik <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v11M3 8.5 8 13.5l5-5"/></svg></a>
+      </div>
+      <div class="nalicje" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- JELOVNIK -->
+<section class="poglavlje papir" id="jelovnik">
+  <div class="unutra">
+    <div class="glava">
+      <div><h2 class="naslov">Jelovnik</h2><p class="podnaslov">kućica po kućica, s cijenama koje su objavljene</p></div>
+      <p>Označi što ti se jede i složi tanjur za večeras. Popis ostaje spremljen na ovom uređaju.</p>
+    </div>
+    <div class="filteri" role="group" aria-label="Filtriraj jelovnik">
+      <button type="button" data-f="sve" aria-pressed="true">Sve</button>
+      <button type="button" data-f="slano" aria-pressed="false">Slano</button>
+      <button type="button" data-f="slatko" aria-pressed="false">Slatko</button>
+      <button type="button" data-f="pice" aria-pressed="false">Za piće</button>
+      <button type="button" data-f="klasika" aria-pressed="false">Zagrebačka klasika</button>
+    </div>
+    <div class="kucice" id="kucice"></div>
+    <p class="prazno" id="prazno" hidden>Za ovaj odabir na jelovniku nema ništa. Probaj drugi filter.</p>
+    <p class="napomena">Na Trgu još: kuhano vino oko 4 €, fritule od 6,50 € (klasične) do 11 € (Dubai). Desetu kućicu još nismo doznali. Ponuda i cijene prema najavama i provjerama medija (after5.hr, story.hr, menu.hr, tportal.hr, index.hr), studeni 2026.; na kućicama se mogu razlikovati.</p>
+  </div>
+</section>
+
+<!-- DANAS NA TRGU -->
+<section class="poglavlje papir danas" id="danas">
+  <div class="unutra">
+    <div class="glava">
+      <div><h2 class="naslov">Danas na Trgu</h2><p class="podnaslov">dnevni program, prepisan s najava</p></div>
+      <p>Svaki dan u tjednu ima svoj program, a vikend pripada obiteljima.</p>
+    </div>
+    <div class="raspored">
+      <article class="list" aria-live="polite">
+        <svg class="spajalica" viewBox="0 0 26 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 20V8a5 5 0 0 1 10 0v44a8 8 0 0 1-16 0V16"/></svg>
+        <div class="gore">
+          <p class="pecat" id="danasDatum">Srijeda 2. 12.</p>
+          <p class="status" id="danasStatus"><b>Otvoreno</b>do 23 h</p>
+        </div>
+        <h3 id="danasNaslov">Raspjevani Božić</h3>
+        <p class="vrsta" id="danasVrsta"></p>
+        <p class="opis" id="danasOpis"></p>
+        <div class="sljedece" id="sljedece"></div>
+        <p class="bez-satnice">Satnice dnevnog programa nisu objavljene, a izvori se ponegdje razlikuju oko dana. Prije dolaska provjeri najave.</p>
+      </article>
+      <div>
+        <ul class="tjedan" id="tjedan" aria-label="Tjedni raspored"></ul>
+        <ul class="datumi" id="datumi"><li style="border:0;padding:0"><h4>Zapamti datume</h4></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VRIJEME -->
+<section class="poglavlje papir vrijeme" id="vrijeme">
+  <div class="unutra">
+    <div class="glava">
+      <div><h2 class="naslov">Vrijeme i preporuka</h2><p class="podnaslov">tri dana unaprijed, uz jelo koje im pristaje</p></div>
+      <p>Prognoza za Strossmayerov trg, osvježava se pri svakom otvaranju stranice.</p>
+    </div>
+    <div class="dani" id="dani"></div>
+    <p class="izvor" id="izvor">Podaci: Open-Meteo.</p>
+  </div>
+</section>
+</main>
+
+<!-- STRAŽNJE KORICE -->
+<footer class="straznje sukno" id="dolazak">
+  <div class="unutra">
+    <p class="dobar-tek foil">Dobar tek</p>
+    <div class="stupci">
+      <div><h4>Kako do nas</h4><p>Strossmayerov trg, 10000 Zagreb. Ulaz je sa strane Zrinjevca, kroz prugasti retro luk.</p><p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=Strossmayerov+trg+Zagreb" target="_blank" rel="noopener">Otvori kartu</a></p></div>
+      <div><h4>Radno vrijeme</h4><p>25. 11. 2026. – 7. 1. 2027.<br>Radnim danom 12–23 h<br>Vikendom 11–23 h<br>Na Badnjak i Staru godinu poseban program i produljeno radno vrijeme.</p></div>
+      <div><h4>Za obitelji</h4><p>Vikendom predstave Teatra 002, kreativne radionice, besplatno čuvanje djece (Little Stars by Nina), sv. Nikola, Djed Božićnjak i retro vrtuljak.</p></div>
+    </div>
+    <div class="kolofon">
+      <span>Neslužbeni koncept stranice. Podaci iz medijskih najava, studeni 2026. Fuliranje nije sudjelovalo u izradi.</span>
+      <a href="#vrh">Natrag na korice</a>
+    </div>
+  </div>
+</footer>
+
+<aside class="narudzbenica" id="narudzbenica" data-otvoreno="false" aria-label="Moj tanjur">
+  <button class="nar-glava" id="narGlava" aria-expanded="false" aria-controls="narTijelo">
+    <b>Moj tanjur</b><span id="narBroj">0 jela</span>
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l5-5 5 5"/></svg>
+  </button>
+  <div class="nar-tijelo" id="narTijelo">
+    <ul id="narPopis"></ul>
+    <div class="nar-ukupno"><div>Okvirno<small id="narNapomena"></small></div><b id="narUkupno">0 €</b></div>
+    <div class="nar-dno"><span>Pokaži ovo na kućici.</span><button type="button" id="narOcisti">Očisti</button></div>
+  </div>
+</aside>
+
+<script>
+(function(){
+"use strict";
+var smanjeno = matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $ = function(s){return document.querySelector(s)};
+var $$ = function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var clamp = function(v,a,b){return Math.max(a,Math.min(b,v))};
+var IK = {
+  kvacica:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',
+  x:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg>'
+};
+
+/* ---------- sada (provjera: ?sada=2026-12-05T10:30) ---------- */
+var sada = new Date();
+try{ var q = new URLSearchParams(location.search).get("sada"); if(q){ var t = new Date(q.length<=16 ? q+":00+01:00" : q); if(!isNaN(t)) sada = t; } }catch(e){}
+function zg(d){ var x = new Date(d.getTime()+3600e3); return {d:x.getUTCDate(), m:x.getUTCMonth(), w:x.getUTCDay(), h:x.getUTCHours()+x.getUTCMinutes()/60, y:x.getUTCFullYear()}; }
+var DANI = ["nedjelja","ponedjeljak","utorak","srijeda","četvrtak","petak","subota"];
+var DANI_K = ["Ned","Pon","Uto","Sri","Čet","Pet","Sub"];
+var POCETAK = new Date("2026-11-25T00:00:00+01:00"), KRAJ = new Date("2027-01-08T00:00:00+01:00");
+
+/* ---------- radno vrijeme ---------- */
+function otvara(w){ return (w===0||w===6) ? 11 : 12; }
+function stanje(){
+  var z = zg(sada);
+  if(sada < POCETAK) return {gl:"Otvaramo 25. 11.", pod:"u 12 h", otvoreno:false};
+  if(sada >= KRAJ) return {gl:"Vidimo se iduće zime", pod:"sezona je završila", otvoreno:false};
+  var od = otvara(z.w);
+  if(z.h < od) return {gl:"Danas otvaramo", pod:"u "+od+" h, do 23 h", otvoreno:false};
+  if(z.h < 23) return {gl:"Danas otvoreno", pod:od+"–23 h", otvoreno:true};
+  var sutra = (z.w+1)%7;
+  return {gl:"Zatvoreno do sutra", pod:"otvaramo u "+otvara(sutra)+" h", otvoreno:false};
+}
+var st = stanje();
+$("#pecatOtvoreno").innerHTML = st.gl+"<small>"+st.pod+"</small>";
+
+/* ---------- JELOVNIK ---------- */
+var kucice = [
+  {id:"burger", n:"Chef’s Burger", by:"Ivan Pažanin", j:[
+    {n:"(Let it) Snow Carbonara", o:"burger s okusima carbonare u pecivu koje je napola brioche, napola kroasan", c:"9–10 €", v:9, t:["slano"]},
+    {n:"All I Want is Truffle Pancetta", o:"burger s pancetom i tartufom", c:"9–10 €", v:9, t:["slano"]}]},
+  {id:"crobites", n:"Crobites", by:"Mario Mihelj", j:[
+    {n:"Pašticada u sendviču", o:"grilled cheese punjen pašticadom", c:"12 €", v:12, t:["slano","klasika"]},
+    {n:"Sarma u sendviču", o:"grilled cheese sa sarmom", c:"9,50 €", v:9.5, t:["slano","klasika"]},
+    {n:"Pohani picek u sendviču", o:"grilled cheese s pohanim picekom", t:["slano","klasika"]}]},
+  {id:"nomad", n:"NOMAD 197", by:"Kristijan Iličić, jelovnik Eni Đorđević", novo:"prvi put", j:[
+    {n:"Peka burger", o:"burger s okusima peke", c:"13,50 €", v:13.5, t:["slano","klasika"]},
+    {n:"Sarma Bites", o:"sarma bez kaputa: hrskava pohana sarma s junećim nadjevom, zamotana kao kubanska cigara", c:"9 €", v:9, t:["slano","klasika"]},
+    {n:"Gyoza express", o:"gyoze iz kućice", t:["slano"]},
+    {n:"Tiramisu fritule", o:"fritule s okusom tiramisua", t:["slatko","klasika"]}]},
+  {id:"buncek", n:"Buncek", j:[
+    {n:"Skuta Boss", o:"buncek sa skutom u Boogie panuozzo pecivu", t:["slano","klasika"]},
+    {n:"Bacon Jam", o:"buncek s džemom od slanine", t:["slano","klasika"]}]},
+  {id:"kobasice", n:"Institut za kobasice", by:"Mate Janković", j:[
+    {n:"Chili Cheese Dog", o:"teleća kobasica, juneći ragu, cheddar i prženi luk", t:["slano"]}]},
+  {id:"foodie", n:"Street Foodie by Foodie", novo:"novo", j:[
+    {n:"Zagrizeki", o:"pecivo u pet izdanja: sporo kuhana sarma bez lista kupusa, trgana divljač, pečena svinjetina, piletina i dimljeni buncek u pankou", t:["slano","klasika"]}]},
+  {id:"strikoman", n:"Strikoman’s", by:"iz Vodica", j:[
+    {n:"Octo-Dog", o:"hobotnica u hrskavoj tempuri", t:["slano"]},
+    {n:"Juneći obrazi", o:"s pireom", t:["slano"]},
+    {n:"Burger s kozicama", c:"12 €", v:12, t:["slano"]},
+    {n:"Porchetta", t:["slano"]}]},
+  {id:"gingle", n:"GingleBells", j:[
+    {n:"Cimet rolice", o:"u više izdanja", t:["slatko"]}]},
+  {id:"jura", n:"Gdje je Jura?", j:[
+    {n:"XXL fritule s browniejem", o:"fritule punjene browniejem", t:["slatko","klasika"]}]},
+  {id:"rakijarnica", n:"Rakijarnica", j:[
+    {n:"Topla i hladna pića", o:"široka ponuda za grijanje i nazdravljanje", t:["pice"]}]}
+];
+var sva = {};
+var kont = $("#kucice"), html = "";
+kucice.forEach(function(k){
+  html += '<section class="kucica" data-k="'+k.id+'" aria-labelledby="k-'+k.id+'"><h3 id="k-'+k.id+'">'+k.n+(k.novo?' <span class="pecat novo">'+k.novo+'</span>':"")+'</h3>'+(k.by?'<p class="potpis">'+k.by+'</p>':"");
+  k.j.forEach(function(j,i){
+    var id = k.id+"-"+i; j.id = id; j.k = k.n; sva[id] = j;
+    var kl = j.t.indexOf("klasika")>-1 ? '<span class="klasika">klasika</span>' : "";
+    html += '<div class="jelo" data-t="'+j.t.join(" ")+'" data-id="'+id+'"><label><input type="checkbox" value="'+id+'" aria-describedby="o-'+id+'"><span class="kvacica" aria-hidden="true">'+IK.kvacica+'</span><span class="ime-jela">'+j.n+'</span><span class="cijena'+(j.c?"":" nema")+'">'+(j.c||"cijena nije objavljena")+'</span></label><p class="opis" id="o-'+id+'">'+(j.o?j.o+" ":"")+kl+'</p></div>';
+  });
+  html += '</section>';
+});
+kont.innerHTML = html;
+
+/* filteri */
+$$(".filteri button").forEach(function(b){
+  b.addEventListener("click", function(){
+    $$(".filteri button").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+    var f = b.dataset.f, ukupno = 0;
+    $$(".kucica").forEach(function(k){
+      var vid = 0;
+      k.querySelectorAll(".jelo").forEach(function(j){ var ok = f==="sve" || j.dataset.t.split(" ").indexOf(f)>-1; j.hidden = !ok; if(ok) vid++; });
+      k.hidden = vid===0; ukupno += vid;
+    });
+    $("#prazno").hidden = ukupno>0;
+  });
+});
+
+/* narudžbenica */
+var odabrano = [];
+try{ odabrano = JSON.parse(localStorage.getItem("fuliranje-tanjur")||"[]").filter(function(id){return sva[id]}); }catch(e){ odabrano = []; }
+var nar = $("#narudzbenica");
+function spremi(){ try{ localStorage.setItem("fuliranje-tanjur", JSON.stringify(odabrano)); }catch(e){} }
+function eur(v){ return v.toFixed(2).replace(".",",").replace(",00","")+" €"; }
+function osvjezi(){
+  $$(".jelo").forEach(function(j){ var on = odabrano.indexOf(j.dataset.id)>-1; j.classList.toggle("odabrano", on); j.querySelector("input").checked = on; });
+  var n = odabrano.length;
+  $("#narBroj").textContent = n + (n%10===1 && n%100!==11 ? " jelo" : " jela");
+  var zbroj = 0, bez = 0, html = "";
+  odabrano.forEach(function(id){
+    var j = sva[id];
+    if(j.v) zbroj += j.v; else bez++;
+    html += '<li><span>'+j.n+'<small>'+j.k+'</small></span><span class="c">'+(j.c||"")+'</span><button type="button" data-ukloni="'+id+'" aria-label="Ukloni '+j.n+'">'+IK.x+'</button></li>';
+  });
+  $("#narPopis").innerHTML = html;
+  $("#narUkupno").textContent = (zbroj ? "od "+eur(zbroj) : "–");
+  $("#narNapomena").textContent = bez ? "+ "+bez+" bez objavljene cijene" : "prema objavljenim cijenama";
+  nar.classList.toggle("vidljiva", n>0);
+  if(!n){ nar.dataset.otvoreno = "false"; $("#narGlava").setAttribute("aria-expanded","false"); }
+}
+kont.addEventListener("change", function(e){
+  var id = e.target.value; if(!id) return;
+  if(e.target.checked){ if(odabrano.indexOf(id)<0) odabrano.push(id); } else odabrano = odabrano.filter(function(x){return x!==id});
+  spremi(); osvjezi();
+});
+$("#narPopis").addEventListener("click", function(e){
+  var b = e.target.closest("[data-ukloni]"); if(!b) return;
+  odabrano = odabrano.filter(function(x){return x!==b.dataset.ukloni}); spremi(); osvjezi();
+});
+$("#narGlava").addEventListener("click", function(){
+  var o = nar.dataset.otvoreno !== "true"; nar.dataset.otvoreno = String(o); this.setAttribute("aria-expanded", String(o));
+});
+$("#narOcisti").addEventListener("click", function(){ odabrano = []; spremi(); osvjezi(); });
+osvjezi();
+
+/* ---------- DANAS NA TRGU ---------- */
+var VIKEND = "Vikendom: predstave Teatra 002, kreativne radionice, besplatno čuvanje djece (Little Stars by Nina), sv. Nikola i Djed Božićnjak te retro vrtuljak.";
+var tjedan = {
+  1:{n:"Božićni vremeplov", v:"akustični program za starije sugrađane", o:"Svirkama se izmjenjuju Schoenkopf Brass Quintet, Kristijan Beluhan, Filmmusicorkestar i Lara Demarin."},
+  2:{n:"Open Stage", v:"pozornica za mlade glazbenike", o:"Nastupaju učenici OŠ Rudolfa Matza i Glazbene škole Zlatka Balokovića."},
+  3:{n:"Raspjevani Božić", v:"s vokalnim sastavom Vocales", o:"Uz to besplatne kulinarske radionice u Djedovoj kupoli: Matija Bogdan, Ivan Pažanin, Marko Palfi i Mario Mihelj."},
+  4:{n:"Svim na Zemlji", v:"blagdanski glazbeni program", o:"Četvrtak je rezerviran za program „Svim na Zemlji”."},
+  5:{n:"Zlatno doba Božića", v:"blagdanski glazbeni program", o:"Petak večer u znaku programa „Zlatno doba Božića”."},
+  6:{n:"Subota za obitelji", v:"predstave, radionice i vrtuljak", o:VIKEND},
+  0:{n:"Matineja za velike i male", v:"duhovna glazba i zborovi", o:"Zborovi pod vodstvom dr. Denisa Vasilja. "+VIKEND}
+};
+var datumi = [
+  {d:"2026-12-05T11:00", n:"Zbor Zagrepčanke i dečki", o:"u 11 h"},
+  {d:"2026-12-05T12:00", n:"Borovi sreće, osmjeha pune vreće", o:"humanitarna akcija: borovi za domove i bolnice", bezSata:true},
+  {d:"2026-12-12T20:00", n:"Kazeta party", o:"hitovi 80-ih i 90-ih", bezSata:true},
+  {d:"2026-12-19T20:00", n:"RNB Confusion", o:"plesna večer", bezSata:true},
+  {d:"2026-12-24T12:00", n:"Badnjak na Trgu", o:"poseban program i produljeno radno vrijeme", bezSata:true},
+  {d:"2026-12-31T12:00", n:"Stara godina", o:"poseban program i produljeno radno vrijeme", bezSata:true}
+];
+datumi.forEach(function(x){ x.t = new Date(x.d+":00+01:00"); x.dan = x.d.slice(0,10); });
+var z = zg(sada), danasISO = z.y+"-"+String(z.m+1).padStart(2,"0")+"-"+String(z.d).padStart(2,"0");
+var p = tjedan[z.w];
+$("#danasDatum").textContent = DANI[z.w].charAt(0).toUpperCase()+DANI[z.w].slice(1)+" "+z.d+". "+(z.m+1)+".";
+$("#danasStatus").innerHTML = "<b>"+(st.otvoreno?"Otvoreno":st.gl)+"</b>"+st.pod;
+if(sada < POCETAK || sada >= KRAJ){
+  $("#danasNaslov").textContent = sada < POCETAK ? "Fuliranje počinje 25. studenoga" : "Ovogodišnje Fuliranje je završilo";
+  $("#danasVrsta").textContent = ""; $("#danasOpis").textContent = "Vidimo se na Strossmayerovom trgu.";
+}else{
+  $("#danasNaslov").textContent = p.n; $("#danasVrsta").textContent = p.v; $("#danasOpis").textContent = p.o;
+}
+var iduci = datumi.filter(function(x){ return x.dan >= danasISO && (x.bezSata ? true : x.t > sada); })[0];
+if(iduci){
+  var zd = zg(iduci.t);
+  var razlika = Math.round((Date.UTC(zd.y,zd.m,zd.d) - Date.UTC(z.y,z.m,z.d))/864e5);
+  var kad = razlika===0 ? "danas" : razlika===1 ? "sutra" : "za "+razlika+" dana";
+  $("#sljedece").innerHTML = '<span class="kad">'+zd.d+'. '+(zd.m+1)+'.</span><b>'+iduci.n+'</b><span>'+kad+' · '+iduci.o+'</span>';
+}else $("#sljedece").hidden = true;
+var redoslijed = [1,2,3,4,5,6,0], th = "";
+redoslijed.forEach(function(w){ var x = tjedan[w]; th += '<li class="'+(w===z.w?"danas-je":"")+'"'+(w===z.w?' aria-current="date"':"")+'><span class="d">'+DANI_K[w]+'</span><span class="s"><b>'+x.n+'</b>'+x.v+'</span></li>'; });
+$("#tjedan").innerHTML = th;
+var dh = "";
+datumi.forEach(function(x){ var zx = zg(x.t); dh += '<li class="'+(x.dan < danasISO ? "proslo" : "")+'"><span class="dd">'+zx.d+'. '+(zx.m+1)+'.</span><span><b>'+x.n+'</b>, '+x.o+'</span></li>'; });
+$("#datumi").insertAdjacentHTML("beforeend", dh);
+
+/* ---------- VRIJEME ---------- */
+var IKV = {
+  sunce:'<circle cx="28" cy="28" r="9"/><path d="M28 7v6M28 43v6M7 28h6M43 28h6M13 13l4 4M39 39l4 4M13 43l4-4M39 17l4-4"/>',
+  djelomicno:'<circle cx="21" cy="20" r="7"/><path d="M21 5v4M6 20h4M10 9l3 3M32 9l-3 3"/><path d="M20 44h20a8 8 0 0 0 0-16 11 11 0 0 0-20 3 7 7 0 0 0 0 13z"/>',
+  oblak:'<path d="M16 42h24a9 9 0 0 0 0-18 12 12 0 0 0-23 3 8 8 0 0 0-1 15z"/>',
+  magla:'<path d="M16 32h24a9 9 0 0 0 0-18 12 12 0 0 0-23 3 8 8 0 0 0-1 15z"/><path d="M10 40h36M16 47h24"/>',
+  kisa:'<path d="M16 34h24a9 9 0 0 0 0-18 12 12 0 0 0-23 3 8 8 0 0 0-1 15z"/><path d="M20 40l-3 7M29 40l-3 7M38 40l-3 7"/>',
+  snijeg:'<path d="M16 34h24a9 9 0 0 0 0-18 12 12 0 0 0-23 3 8 8 0 0 0-1 15z"/><path d="M20 40v6M17 43h6M30 42v6M27 45h6M40 40v6M37 43h6"/>',
+  oluja:'<path d="M16 32h24a9 9 0 0 0 0-18 12 12 0 0 0-23 3 8 8 0 0 0-1 15z"/><path d="M29 35l-5 8h7l-4 8"/>'
+};
+function opis(c){
+  if(c===0) return ["Vedro","sunce"]; if(c<=2) return ["Djelomično oblačno","djelomicno"]; if(c===3) return ["Oblačno","oblak"];
+  if(c===45||c===48) return ["Magla","magla"]; if(c>=51&&c<=57) return ["Rosulja","kisa"];
+  if((c>=61&&c<=67)||(c>=80&&c<=82)) return ["Kiša","kisa"]; if((c>=71&&c<=77)||c===85||c===86) return ["Snijeg","snijeg"];
+  if(c>=95) return ["Grmljavina","oluja"]; return ["Promjenjivo","oblak"];
+}
+function preporuka(kod,max,kisa){
+  var k = opis(kod)[1];
+  if(k==="snijeg") return ["XXL fritule s browniejem","snijeg traži nešto slatko i toplo u rukama"];
+  if(k==="kisa"||k==="oluja"||kisa>=60) return ["Pašticada u sendviču","i nešto toplo iz Rakijarnice dok kiša ne stane"];
+  if(max<=2) return ["Buncek Skuta Boss","uz kuhano vino, za ruke koje se griju na vatri"];
+  if(max<=7) return ["Sarma Bites","i kuhano vino, klasična prosinačka kombinacija"];
+  return ["Octo-Dog","i šetnja do Zrinjevca, dok je ovako blago"];
+}
+var NAZ = ["Danas","Sutra","Prekosutra"], dani = $("#dani");
+function kostur(){ var h=""; for(var i=0;i<3;i++){ var zx = zg(new Date(sada.getTime()+i*864e5)); h += '<div class="dan ucitava"><div class="kada"><b>'+NAZ[i]+'</b><span>'+DANI[zx.w]+', '+zx.d+'. '+(zx.m+1)+'.</span></div><svg class="ikona" viewBox="0 0 56 56" aria-hidden="true"></svg><div class="temp">00°</div><div class="uz">Učitavam prognozu za Trg</div></div>'; } dani.innerHTML = h; }
+kostur();
+function prikazi(d){
+  var h = "";
+  for(var i=0;i<3;i++){
+    var zx = zg(new Date(d.time[i]+"T12:00:00+01:00")), o = opis(d.weather_code[i]);
+    var mx = Math.round(d.temperature_2m_max[i]), mn = Math.round(d.temperature_2m_min[i]);
+    var ki = d.precipitation_probability_max ? d.precipitation_probability_max[i] : 0;
+    var pr = preporuka(d.weather_code[i], mx, ki||0);
+    h += '<div class="dan"><div class="kada"><b>'+NAZ[i]+'</b><span>'+DANI[zx.w]+', '+zx.d+'. '+(zx.m+1)+'.</span></div>'+
+      '<svg class="ikona" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="'+o[0]+'">'+IKV[o[1]]+'</svg>'+
+      '<div class="temp">'+mx+'° <small>noću '+mn+'° · '+o[0].toLowerCase()+(ki!=null?' · oborine '+ki+' %':'')+'</small></div>'+
+      '<p class="uz">Uz to: <i>'+pr[0]+'</i>, '+pr[1]+'.</p></div>';
+  }
+  dani.innerHTML = h;
+}
+function nedostupno(){
+  $$(".dan").forEach(function(el){ el.classList.remove("ucitava"); el.querySelector(".temp").textContent = "–"; el.querySelector(".uz").innerHTML = "Prognoza se trenutačno ne učitava. Uz svako vrijeme: <i>kuhano vino</i>."; });
+  $("#izvor").innerHTML = 'Prognozu nije bilo moguće učitati. Provjeri na <a href="https://meteo.hr/prognoze.php?section=prognoze_model&param=3dLoc&code=Zagreb" target="_blank" rel="noopener">DHMZ-u</a>.';
+}
+var ctrl = "AbortController" in window ? new AbortController() : null;
+var tm = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 8000);
+fetch("https://api.open-meteo.com/v1/forecast?latitude=45.8095&longitude=15.9787&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FZagreb&forecast_days=3", ctrl?{signal:ctrl.signal}:{})
+  .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+  .then(function(j){ clearTimeout(tm); if(!j.daily||!j.daily.time||j.daily.time.length<3) throw 0; prikazi(j.daily); })
+  .catch(function(){ clearTimeout(tm); nedostupno(); });
+
+/* ---------- KORICE: otvaranje na hrptu ---------- */
+var korice = $(".korice"), korica = $("#korica"), traka = $("#traka"), lice = $(".lice");
+var ceka = false;
+function okvir(){
+  ceka = false;
+  var r = korice.getBoundingClientRect(), raspon = r.height - innerHeight;
+  var pr = raspon>0 ? clamp(-r.top/raspon,0,1) : 0;
+  if(!smanjeno){
+    var e = clamp(pr/.8,0,1); e = e<.5 ? 4*e*e*e : 1 - Math.pow(-2*e+2,3)/2;
+    korica.style.transform = "rotateY("+(-e*172)+"deg)";
+    korica.style.visibility = e>=.999 ? "hidden" : "visible";
+    lice.style.filter = "brightness("+(1-e*.35)+")";
+  }
+  traka.classList.toggle("vidljiva", r.bottom < innerHeight*.35 || (smanjeno && scrollY > innerHeight*.8));
+}
+addEventListener("scroll", function(){ if(!ceka){ ceka = true; requestAnimationFrame(okvir); } }, {passive:true});
+addEventListener("resize", okvir);
+okvir();
+})();
+</script>
+</body>
+</html>
