@@ -4,6 +4,8 @@ Zbirka demo web stranica. Svaka stranica je u svojoj mapi unutar `sites/`, s vla
 
 | Stranica | Mapa | Opis |
 |---|---|---|
+| Velpo: Mjesečni račun | [`sites/velpo-racun/`](sites/velpo-racun/) | Redizajn velpo.co (web studio, izrada i održavanje stranica na mjesečnu pretplatu), varijanta A: usluga prikazana kao razumljiv račun koji se ispisuje red po red, svaka stavka objašnjena bez žargona, usporedba prije/poslije s klizačem, tri paketa kao tri računa, obrazac za besplatni audit. GSAP i Lenis. |
+| Velpo: Arhitekt, izvođač, domar | [`sites/velpo-tlocrt/`](sites/velpo-tlocrt/) | Redizajn velpo.co, varijanta B: plavi nacrt, kuća koja se sama crta, prikvačena scena u kojoj se nacrt stranice izgradi i zatim održava, vremenska crta od šest tjedana, paketi kao sastavnice projekta, obrazac za besplatni pregled. |
 | Baš Naš Vremeplov | [`sites/bas-nas-vremeplov/`](sites/bas-nas-vremeplov/) | Neslužbeni koncept stranice za Baš Naš Advent na Trgu bana Jelačića (25. 11. 2026. – 7. 1. 2027.): kolaž u stilu njihovih plakata, „Što je Baš Naš” riječ po riječ, živo sljedeće događanje iz tjednog programa, prognoza za tri dana (Open-Meteo) i vodoravna galerija arhivskih fotografija starog Zagreba. |
 | Vivid soboslikanje | [`sites/vivid-soboslikanje/`](sites/vivid-soboslikanje/) | Neslužbena rekonstrukcija soboslikanjevivid.hr (Zagreb) u smjeru "traka i folija": sadržaj pod zaštitnom folijom koju drži plava maskirna traka i koja se skida pri skrolanju, galerija stvarnih radova s filterom i lightboxom, tim, referenca i obrazac za ponudu. |
 | Poliklinika Lipa | [`sites/poliklinika-lipa/`](sites/poliklinika-lipa/) | Koncept landing stranice za izmišljenu privatnu polikliniku u Zagrebu: GSAP i Lenis animacije, prikvačeni tabovi, carousel, responzivno. |
@@ -36,6 +38,8 @@ python3 -m http.server 8080
 i otvorite:
 
 - <http://localhost:8080/> (naslovnica portfolija)
+- <http://localhost:8080/sites/velpo-racun/>
+- <http://localhost:8080/sites/velpo-tlocrt/>
 - <http://localhost:8080/sites/bas-nas-vremeplov/>
 - <http://localhost:8080/sites/vivid-soboslikanje/>
 - <http://localhost:8080/sites/poliklinika-lipa/>
