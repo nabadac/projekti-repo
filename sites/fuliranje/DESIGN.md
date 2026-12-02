@@ -1,122 +1,99 @@
 ---
-name: Fuliranje · Jelovnik
-description: The Advent food gathering on Strossmayerov trg, set as a 1970s Zagreb gostionica menu in a bottle-green cloth cover.
+name: Fuliranje
+description: The Advent food gathering on Strossmayerov trg, in the event's own identity: candy-stripe bands, a striped "F", condensed uppercase type on cream.
 colors:
-  sukno: "#163a2d"
-  sukno-deep: "#0f2b21"
-  sukno-lift: "#1d4a3a"
-  foil-gold: "#d2aa55"
-  foil-gold-light: "#ecd291"
-  order-slip: "#e2e9da"
-  order-slip-shade: "#d3dec9"
-  order-slip-rule: "#c4d1b9"
-  carbon-ink: "#1c2a5f"
-  carbon-ink-soft: "#46527f"
-  stamp-red: "#b3302a"
-  stamp-red-on-cloth: "#f3806f"
-  daily-sheet: "#f3f5ee"
+  krem: "#f6eee3"
+  krem-2: "#ece1d1"
+  crvena: "#bf3129"
+  crvena-2: "#9f241d"
+  roza: "#e592b1"
+  roza-text: "#a8395f"
+  mint: "#5fa684"
+  zelena: "#2c5e3f"
+  zelena-2: "#1d3f2a"
+  plava: "#2d4be4"
+  tinta: "#1d2b22"
+  tinta-2: "#4b5a4f"
 typography:
-  copperplate:
-    fontFamily: "Pinyon Script, Snell Roundhand, cursive"
-    fontSize: "clamp(54px, 8vw, 96px)"
-    fontWeight: 400
-    lineHeight: 1
-  copperplate-cover:
-    fontFamily: "Pinyon Script, Snell Roundhand, cursive"
-    fontSize: "clamp(84px, 14vw, 184px)"
-    fontWeight: 400
-    lineHeight: 0.95
-  didone-hut:
-    fontFamily: "Bodoni Moda, Didot, serif"
-    fontSize: "clamp(22px, 2.4vw, 27px)"
+  display:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "clamp(46px, 7.4vw, 104px)"
+    fontWeight: 800
+    lineHeight: 0.9
+  display-light:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "0.5em"
+    fontWeight: 300
+  hero:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "clamp(70px, 13vw, 170px)"
+    fontWeight: 800
+    lineHeight: 0.82
+  label:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "16px"
     fontWeight: 700
-    lineHeight: 1.1
     letterSpacing: "0.06em"
-  didone-dish:
-    fontFamily: "Bodoni Moda, Didot, serif"
-    fontSize: "19px"
-    fontWeight: 500
-    lineHeight: 1.25
-  didone-italic:
-    fontFamily: "Bodoni Moda, Didot, serif"
-    fontSize: "clamp(18px, 2vw, 22px)"
-    fontWeight: 500
-  typewriter:
-    fontFamily: "Courier Prime, Courier New, monospace"
-    fontSize: "16.5px"
+  body:
+    fontFamily: "Barlow, system-ui, sans-serif"
+    fontSize: "17px"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.55
 rounded:
-  plate: "2px"
-  stamp: "5px"
-  checkbox: "3px"
+  button: "2px"
   chip: "999px"
 spacing:
   section-y: "clamp(80px, 12vh, 130px)"
-  section-x: "clamp(16px, 5vw, 80px)"
-  column-gap: "clamp(32px, 5vw, 72px)"
+  section-x: "clamp(16px, 5vw, 72px)"
 components:
-  foil-plate:
-    backgroundColor: "{colors.foil-gold}"
-    textColor: "{colors.sukno-deep}"
-    rounded: "{rounded.plate}"
-    padding: "14px 26px"
-  foil-plate-hover:
-    backgroundColor: "{colors.foil-gold-light}"
-  filter-chip:
-    textColor: "{colors.carbon-ink}"
+  button:
+    backgroundColor: "{colors.crvena}"
+    textColor: "{colors.krem}"
+    rounded: "{rounded.button}"
+    padding: "11px 20px"
+  status-pill:
+    backgroundColor: "{colors.zelena}"
+    textColor: "{colors.krem}"
     rounded: "{rounded.chip}"
-    padding: "6px 14px"
-  filter-chip-active:
-    backgroundColor: "{colors.carbon-ink}"
-    textColor: "{colors.order-slip}"
-  stamp:
-    textColor: "{colors.stamp-red}"
-    rounded: "{rounded.stamp}"
-  order-slip:
-    backgroundColor: "#eef2e6"
-    textColor: "{colors.carbon-ink}"
+  category-glazba:
+    backgroundColor: "{colors.zelena}"
+  category-kultura:
+    backgroundColor: "{colors.plava}"
+  category-djeca:
+    backgroundColor: "{colors.roza}"
+    textColor: "{colors.tinta}"
 ---
 
 ## Overview
 
-Fuliranje is one object: the house menu of a 1970s Zagreb gostionica. The front and back covers are bottle-green bookcloth with flat gold foil stamping. The inside pages are pale celadon order-slip paper printed in carbon-blue typewriter ink. Prices, dates and live status are red rubber stamps. The page refuses the Advent default of a festive photo over a grid of stall cards: there are no photographs and no cards. Ornament is hand-drawn SVG (the striped entrance arch, weather marks, a paperclip).
+The site wears Fuliranje's own identity, taken from its Instagram: a cream ground framed by candy-stripe bands, the striped "F" logo, and condensed uppercase type set in a heavy and a light weight, like the weekly programme posters. Real food photography from the event carries the appetite. The one authored motion is the striped curtain in the opening: as you scroll, the stripe columns part up and down and uncover a mosaic of six dishes.
 
 ## Colors
 
-- **Sukno** (cloth) is used only for the covers: hero, sticky top bar, back cover, and the "next date" block.
-- **Foil gold** is flat: never a gradient, never bevelled. It gets a one-pixel emboss text-shadow at most.
-- **Order-slip** celadon is the reading ground. It is grey-green on purpose; cream is out of this world.
-- **Carbon ink** is all body text on paper. **Carbon ink soft** is secondary text, never grey.
-- **Stamp red** is only for prices, dates, live status, tags and the checked state. On cloth it lightens to `stamp-red-on-cloth` for contrast.
+- **Krem** is the reading ground. Every poster panel sits on it.
+- **Stripes** are always two-colour pairs: red/pink, red/cream, dark green/mint, blue/mint. They appear as section dividers, the top bar edge, the order slip, the curtain and the logo.
+- **Category coding** follows the posters: Glazba green, Kultura i radionice blue, Za djecu pink. Pink is a fill only; as text it darkens to `roza-text`.
+- **Crvena** is the headline and action colour. Full sections use flat brand fields: dark green for Danas, blue for Vrijeme, deep green for the footer.
 
 ## Typography
 
-There are three voices, each with one job. **Copperplate** (Pinyon Script) sets chapter titles and the cover name, like a menu's handwritten headings. **Didone** (Bodoni Moda) sets hut names in tracked caps, dish names in regular weight, subtitles and bylines in italic, and price figures in bold red with a slight per-row rotation. **Typewriter** (Courier Prime) sets descriptions, notes and running text, like a daily menu typed on a machine. Copperplate titles need clear space below for their descenders.
+Barlow Condensed carries the voice: 800 uppercase for headlines and names, 300 uppercase for the second line of a headline (the poster's "CHEF IVAN PAŽANIN" weight), 700 for times and labels. Barlow sets running text and descriptions.
 
 ## Layout
 
-Each chapter is a page of the menu: a heading row with a 2px ink rule beneath, then content. The menu flows in two newspaper columns (`columns: 2 440px`) with a hairline column rule. Dishes are rows with a dot leader running to the price. Figure rows elsewhere (opening hours, the cover index) use the same dot-leader grammar.
-
-## Elevation & Depth
-
-Paper sheets laid on the page (the daily programme sheet and the order slip) cast a soft offset shadow and sit at a slight rotation. Nothing else is raised.
-
-## Shapes
-
-Shapes are nearly square: the foil plate at 2px, stamps at 5px. The only round shape is the filter chip, pill-shaped like a menu tab. The order slip has a perforated top edge.
+Each chapter opens with a two-line headline (heavy red, light ink) and a short note to the right. The weekly programme is a seven-column board like the poster, scrolling sideways with snap on narrow screens, with today's column in red. Menu huts flow in two columns with a 3px ink rule under each hut name.
 
 ## Components
 
-- **Cover**: full-viewport cloth with a double gold inner frame and a dark spine shadow on the left. It opens on its left hinge as you scroll (rotateY, swinging away) and uncovers the first page. The inside of the cover is red-and-white stripes, echoing the entrance arch.
-- **Menu row**: checkbox, Didone dish name, dot leader, price stamp. The description and an optional "klasika" tag go below. A dish with no published price says "cijena nije objavljena" in italic typewriter.
-- **Moj tanjur**: a perforated order slip, fixed bottom-right. It appears when the first dish is ticked and expands to a list with a total, prefixed "od", counting published prices only.
-- **Daily sheet**: a lighter sheet, paperclipped and rotated -0.8°, with the date stamp and open status at the top.
-- **Weekly list**: weekday abbreviations in Didone caps. Today gets a hand-drawn red ring.
+- **Curtain**: 6–12 stripe columns, each split into two patterns at a different height, echoing the logo stem. They part from the centre outwards.
+- **Status pill**: live open/closed state from the published hours.
+- **Event row**: time, name, note, category tag. Past events fade; a running event says "traje".
+- **Next up**: red panel with a red/cream stripe edge and a countdown.
+- **Moj tanjur**: cream slip with a stripe top, fixed bottom-right, total prefixed "od" from published prices only.
 
 ## Do's and Don'ts
 
-- Do keep one authored motion: the cover hinge. State changes (tick, slip, chips) are short transitions, never entrance animations.
-- Do show only published times and prices. A missing value is stated, never filled in.
-- Don't add photographs, cards, gradients on foil, or bevelled plates.
-- Don't put a label above a heading. The location belongs in the date line under the cover name.
+- Do keep times and prices to what was published; say when one is missing.
+- Do use stripes in pairs from the brand palette, never gradients.
+- Don't add drop shadows to cards beyond the slip and the quote panel.
+- Don't put a label above a headline; the light second line does that job.

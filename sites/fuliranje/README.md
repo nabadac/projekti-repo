@@ -2,37 +2,38 @@
 
 ![Pregled stranice](pregled.jpg)
 
-Neslužbeni koncept stranice za **Fuliranje 2026.** (14. izdanje, Strossmayerov trg, 25. 11. 2026. – 7. 1. 2027., tema „Božić kakav je nekad bio”). Princip je isti kao na stranici Baš Naš Vremeplov: priča se otkriva skrolanjem, poglavlje po poglavlje. Ovdje je cijela stranica jedan predmet, **jelovnik stare zagrebačke gostionice**.
+Neslužbeni koncept stranice za **Fuliranje 2026.** (14. izdanje, Strossmayerov trg, 25. 11. 2026. – 7. 1. 2027.) u vizualnom identitetu Fuliranja s Instagrama @fuliranje: prugasti znak „F”, crvena, roza, mint, tamnozelena i plava na kremi, uski verzal kao na plakatima programa. Princip je isti kao na stranici Baš Naš Vremeplov: priča se otkriva skrolanjem.
 
 ## Poglavlja
 
-1. **Korice**: zeleno platno sa zlatotiskom, živi pečat „Danas otvoreno” prema stvarnom radnom vremenu i sadržaj s poveznicama. Skrolanjem se korice otvaraju na hrptu (3D okret), a ispod je prva stranica.
-2. **Riječ domaćina**: što je Fuliranje i zašto se tako zove (Ernest Fulir iz filma *Tko pjeva zlo ne misli*).
-3. **Jelovnik**: deset kućica s jelima i cijenama koje su mediji objavili. Jela se filtriraju (slano, slatko, piće, zagrebačka klasika) i kvačicom dodaju na **„Moj tanjur”**, narudžbenicu s okvirnim zbrojem koja ostaje spremljena na uređaju.
-4. **Danas na Trgu**: dnevni list s programom za današnji dan u tjednu, sljedećim datumom s odbrojavanjem, tjednim rasporedom i datumima za zapamtiti.
-5. **Vrijeme i preporuka**: prognoza za tri dana (Open-Meteo), uz svaki dan jelo s jelovnika koje mu pristaje.
-6. **Stražnje korice**: kako doći, radno vrijeme, program za obitelji.
+1. **Uvod**: plakat sa znakom, datumima i živim stanjem „Danas otvoreno”. Skrolanjem se zastor od pruga razmiče (stupci odlaze gore i dolje) i otkriva mozaik od šest jela s citatom „Nije sve u hrani, ali sve je ljepše kad si sit!”.
+2. **Što je Fuliranje**: tekst se otkriva riječ po riječ.
+3. **Danas na Trgu**: današnji program sa satnicom (prošlo je izblijeđeno, ono što traje označeno), odbrojavanje do sljedećeg događanja i kulinarska radionica s chefom Ivanom Pažaninom.
+4. **Ovaj tjedan 30. 11. – 6. 12.**: ploča od sedam dana kao na plakatu, s filterom Glazba / Kultura i radionice / Za djecu i današnjim danom u crvenom; Kultura svima nedjeljom i datumi za zapamtiti.
+5. **Jelovnik**: traka fotografija i deset kućica s jelima i objavljenim cijenama; kvačicom na **„Moj tanjur”** (spremljeno na uređaju).
+6. **Vrijeme**: prognoza za tri dana (Open-Meteo) s jelom koje pristaje.
+7. **Podnožje**: lokacija, radno vrijeme, za djecu, Instagram i e-mail.
 
 ## Oblikovanje
 
 | | |
 |---|---|
-| Boje | sukno `#163a2d`, zlatotisak `#d2aa55`, papir narudžbenice `#e2e9da`, tinta pisaćeg stroja `#1c2a5f`, pečat `#b3302a` |
-| Fontovi | Pinyon Script (naslovi poglavlja, kao krasopis na jelovniku), Bodoni Moda (kućice i jela), Courier Prime (opisi, cijene, kao dnevni jelovnik s pisaćeg stroja) |
-| Pokret | jedan autorski trenutak: otvaranje korica; ostalo su samo stanja (kvačica, narudžbenica) |
-
-Bez fotografija (nisu dostupne javne fotografije s pravom korištenja); sve ukrase (luk, ikone vremena, spajalicu) čini ručno crtani SVG.
+| Boje | krem `#f6eee3`, crvena `#bf3129`, roza `#e592b1`, mint `#5fa684`, zelena `#2c5e3f`, plava `#2d4be4` |
+| Fontovi | Barlow Condensed (800 naslovi, 300 drugi red naslova, 700 satnice), Barlow (tekst) |
+| Pokret | jedan autorski trenutak: zastor od pruga; riječi u „Što je Fuliranje”; ostalo su samo stanja |
+| Fotografije | `img/`, izrezane iz Instagram screenshotova korisnika (6 jela, chef Pažanin) |
 
 ## Izvori
 
-Ponuda, cijene i program iz najava i provjera medija, studeni 2026.: after5.hr, croatiaweek.com, story.hr, menu.hr, tportal.hr, nacional.hr, index.hr, letsdiscovercroatia.com, zmaichek.com.hr. Izvorne stranice nisu bile dostupne iz radnog okruženja, pa su podaci preuzeti iz sažetaka pretraživanja.
+Program za tjedan 30. 11. – 6. 12., Kultura svima i kulinarska radionica s Instagrama @fuliranje (screenshotovi korisnika). Ponuda i cijene iz najava i provjera medija, studeni 2026.: after5.hr, croatiaweek.com, story.hr, menu.hr, tportal.hr, nacional.hr, index.hr, letsdiscovercroatia.com, zmaichek.com.hr. Izvorne stranice nisu bile dostupne iz radnog okruženja, pa su podaci preuzeti iz sažetaka pretraživanja.
 
 ## Provjera
 
-Datum se može zadati parametrom, npr. `?sada=2026-12-05T10:30` (subota, zbor u 11 h) ili `?sada=2026-12-03T23:30` (zatvoreno do sutra).
+Datum se može zadati parametrom, npr. `?sada=2026-12-02T16:30` (srijeda, radionica prošla, za 2 h 30 min Vocales) ili `?sada=2026-12-03T23:30` (zatvoreno).
 
 ## Prije objave provjeriti
 
-- Deseta kućica nije poznata; satnice dnevnog programa nisu objavljene, a izvori se ponegdje razlikuju oko dana.
+- Deseta kućica nije poznata. Program nakon 6. 12. treba upisati kad ga Fuliranje objavi (polje `program` u `index.html`).
+- Natpisi uz fotografije opisuju jelo; kućica je navedena samo gdje se poklapa s opisom u medijima.
 - Pripisivanje peka burgera (13,50 €) kućici NOMAD 197 zaključeno je iz dva izvora.
-- Službena stranica i Instagram Fuliranja nisu pronađeni, pa ih stranica ne navodi.
+- Znak „F” je ponovno nacrtan u SVG-u prema slici profila; za objavu koristiti izvornu datoteku od Fuliranja.
