@@ -66,7 +66,7 @@ components:
 
 ## Overview
 
-The site wears Fuliranje's own identity, taken from its Instagram: a cream ground framed by candy-stripe bands, the striped "F" logo, and condensed uppercase type set in a heavy and a light weight, like the weekly programme posters. Real food photography from the event carries the appetite. The one authored motion is the striped curtain in the opening: as you scroll, the stripe columns part up and down and uncover a mosaic of six dishes.
+The site wears Fuliranje's own identity, taken from its Instagram: a cream ground framed by candy-stripe bands, the striped "F" logo, and condensed uppercase type set in a heavy and a light weight, like the weekly programme posters. Real food photography from the event carries the appetite. Motion: the striped curtain in the opening parts to uncover six dishes; every chapter then fills the screen and stays pinned until the next slides over it (the covered one scales to 94% and darkens); elements rise in as they enter, photos wipe in from the bottom; Lenis smooths the scroll. Reduced motion turns all of it off.
 
 ## Colors
 

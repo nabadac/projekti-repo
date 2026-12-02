@@ -20,7 +20,7 @@ Neslužbeni koncept stranice za **Fuliranje 2026.** (14. izdanje, Strossmayerov 
 |---|---|
 | Boje | krem `#f6eee3`, crvena `#bf3129`, roza `#e592b1`, mint `#5fa684`, zelena `#2c5e3f`, plava `#2d4be4` |
 | Fontovi | Barlow Condensed (800 naslovi, 300 drugi red naslova, 700 satnice), Barlow (tekst) |
-| Pokret | jedan autorski trenutak: zastor od pruga; riječi u „Što je Fuliranje”; ostalo su samo stanja |
+| Pokret | zastor od pruga u uvodu; svaka sekcija preko cijelog ekrana ostaje zalijepljena dok je iduća ne prekrije (prethodna se lagano smanji i potamni); elementi se pri skrolanju otkrivaju redom, fotografije se otkrivaju odozdo; glatko skrolanje (Lenis 1.1.13); sve se gasi uz „smanji pokret” |
 | Fotografije | `img/`, izrezane iz Instagram screenshotova korisnika (6 jela, chef Pažanin) |
 
 ## Izvori

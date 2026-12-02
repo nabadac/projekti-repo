@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
 <style>
 :root{
   --krem:#f6eee3;
@@ -32,7 +33,10 @@
   --p-pm:repeating-linear-gradient(90deg,var(--plava) 0 22px,var(--mint) 22px 34px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:70px}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.sidro{display:block;height:0}
 body{background:var(--krem);color:var(--tinta);font-family:var(--tekst);font-size:17px;line-height:1.55}
 ::selection{background:var(--crvena);color:var(--krem)}
 a{color:inherit;text-underline-offset:.2em}
@@ -64,7 +68,7 @@ img,svg{display:block;max-width:100%}
 @media (max-width:820px){.traka nav a:not(.vazno){display:none}}
 
 /* ===== UVOD: zastor od pruga ===== */
-.uvod{position:relative;height:270vh}
+.uvod{position:relative;height:370vh}
 .pozornica{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--zelena-2)}
 .mozaik{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:6px;background:var(--krem)}
 .mozaik figure{position:relative;overflow:hidden;background:var(--zelena)}
@@ -97,7 +101,7 @@ img,svg{display:block;max-width:100%}
 .dolje{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-family:var(--uski);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:var(--krem);background:var(--zelena-2);padding:6px 12px 5px}
 
 /* ===== ŠTO JE ===== */
-.sto{position:relative;height:190vh}
+.sto{position:relative;height:290vh;margin-top:-100vh;background:var(--krem);box-shadow:0 -24px 50px rgba(0,0,0,.25)}
 .sto .ljepilo{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;padding:90px clamp(16px,6vw,90px) 40px}
 .sto .unutra{max-width:1050px}
 .sto .oznaka{display:flex;align-items:center;gap:14px;margin-bottom:22px}
@@ -108,6 +112,24 @@ img,svg{display:block;max-width:100%}
 .rijeci span.u{opacity:1}
 .rijeci b{font-weight:800;color:var(--crvena);text-transform:uppercase}
 .sto .ime{margin-top:26px;font-size:16px;max-width:60ch;color:var(--tinta-2)}
+
+/* ===== slaganje sekcija: svaka preko cijelog ekrana, zalijepljena dok je iduca ne prekrije ===== */
+.slozi{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;box-shadow:0 -24px 50px rgba(0,0,0,.25)}
+.slozi > .sirina{width:100%}
+.slozi::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:var(--traka,var(--p-cr))}
+.sidro.prvi{margin-top:-100vh}
+.slozi::after,.pozornica::after,.sto .ljepilo::after{content:"";position:absolute;inset:0;background:#0b1a11;opacity:calc(var(--pokriv,0) * .6);pointer-events:none;z-index:6}
+.tjedan-sekcija{--traka:var(--p-zm)}
+.vrijeme{--traka:var(--p-ck)}
+.podnozje{--traka:var(--p-pm)}
+
+/* ===== otkrivanje pri skrolanju ===== */
+.js .otkrij{transition:opacity .9s var(--van),translate 1.1s var(--van)}
+.js .otkrij:not(.u){opacity:0;translate:0 34px}
+.js .otkrij-sliku img{transition:clip-path 1.2s var(--van),scale 1.6s var(--van)}
+.js .otkrij-sliku:not(.u) img{clip-path:inset(100% 0 0 0);scale:1.18}
+.js .naslov.otkrij .lako{transition:opacity .9s var(--van) .18s,translate 1.1s var(--van) .18s}
+.js .naslov.otkrij:not(.u) .lako{opacity:0;translate:0 22px}
 
 /* ===== poglavlja ===== */
 .poglavlje{padding:clamp(80px,12vh,130px) clamp(16px,5vw,72px)}
@@ -296,7 +318,9 @@ img,svg{display:block;max-width:100%}
   .mozaik{position:relative;height:100svh}
   .citat{opacity:1}
   .dolje{display:none}
-  .sto{height:auto}
+  .sto{height:auto;margin-top:0}
+  .slozi{position:relative;top:auto!important}
+  .sidro.prvi{margin-top:0}
   .sto .ljepilo{position:relative;height:auto;padding-top:80px;padding-bottom:80px}
   .rijeci span{opacity:1}
   .traka,.tanjur,.tanjur-tijelo,.kvacica svg{transition:none}
@@ -383,10 +407,9 @@ img,svg{display:block;max-width:100%}
   </div>
 </section>
 
-<div class="pruga" aria-hidden="true"></div>
-
 <!-- DANAS -->
-<section class="poglavlje danas" id="danas" aria-labelledby="danas-naslov">
+<span class="sidro prvi" id="danas"></span>
+<section class="poglavlje danas slozi" aria-labelledby="danas-naslov">
   <div class="sirina">
     <div class="glava">
       <h2 class="naslov" id="danas-naslov">Danas na Trgu<span class="lako" id="danasPodnaslov">srijeda, 2. prosinca</span></h2>
@@ -412,10 +435,9 @@ img,svg{display:block;max-width:100%}
   </div>
 </section>
 
-<div class="pruga z" aria-hidden="true"></div>
-
 <!-- TJEDAN -->
-<section class="poglavlje tjedan-sekcija" id="tjedan" aria-labelledby="tjedan-naslov">
+<span class="sidro" id="tjedan"></span>
+<section class="poglavlje tjedan-sekcija slozi" aria-labelledby="tjedan-naslov">
   <div class="sirina">
     <div class="glava">
       <h2 class="naslov" id="tjedan-naslov">Ovaj tjedan na Fuliranju<span class="lako">30. 11. – 6. 12.</span></h2>
@@ -442,10 +464,9 @@ img,svg{display:block;max-width:100%}
   </div>
 </section>
 
-<div class="pruga" aria-hidden="true"></div>
-
 <!-- JELOVNIK -->
-<section class="poglavlje jelovnik" id="jelovnik" aria-labelledby="jel-naslov">
+<span class="sidro" id="jelovnik"></span>
+<section class="poglavlje jelovnik slozi" aria-labelledby="jel-naslov">
   <div class="sirina">
     <div class="glava">
       <h2 class="naslov" id="jel-naslov">Jelovnik<span class="lako">deset kućica, jedan trg</span></h2>
@@ -473,7 +494,8 @@ img,svg{display:block;max-width:100%}
 </section>
 
 <!-- VRIJEME -->
-<section class="poglavlje vrijeme" id="vrijeme" aria-labelledby="vr-naslov">
+<span class="sidro" id="vrijeme"></span>
+<section class="poglavlje vrijeme slozi" aria-labelledby="vr-naslov">
   <div class="sirina">
     <div class="glava">
       <h2 class="naslov" id="vr-naslov">Vrijeme na Trgu<span class="lako">tri dana unaprijed, uz jelo koje im pristaje</span></h2>
@@ -483,11 +505,8 @@ img,svg{display:block;max-width:100%}
     <p class="izvor" id="izvor">Podaci: Open-Meteo.</p>
   </div>
 </section>
-</main>
-
-<div class="pruga p" aria-hidden="true"></div>
-
-<footer class="podnozje" id="dolazak">
+<span class="sidro" id="dolazak"></span>
+<footer class="podnozje slozi" role="contentinfo">
   <div class="sirina">
     <div class="vrh">
       <svg class="veliki-logo" viewBox="-14 -6 102 104" role="img" aria-label="Znak Fuliranja"><use href="#logo" x="0" y="0" width="74" height="92"/></svg>
@@ -505,6 +524,7 @@ img,svg{display:block;max-width:100%}
     </div>
   </div>
 </footer>
+</main>
 
 <aside class="tanjur" id="tanjur" data-otvoreno="false" aria-label="Moj tanjur">
   <button class="tanjur-glava" id="tanjurGlava" aria-expanded="false" aria-controls="tanjurTijelo">
@@ -518,6 +538,7 @@ img,svg{display:block;max-width:100%}
   </div>
 </aside>
 
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -790,6 +811,7 @@ function prikazi(d){
       '<p class="uz">Uz to: <i>'+pr[0]+'</i>, '+pr[1]+'.</p></div>';
   }
   dani.innerHTML = h;
+  promatraj();
 }
 function nedostupno(){
   $$(".dan-v").forEach(function(el){ el.classList.remove("ucitava"); el.classList.add("greska"); el.querySelector(".uz").innerHTML = "Prognoza se trenutačno ne učitava. Uz svako vrijeme: <i>kuhano vino</i>."; });
@@ -831,7 +853,7 @@ var izlaz = function(x){ return 1 - Math.pow(1-x,3); };
 var ceka = false;
 function okvir(){
   ceka = false;
-  var r = uvod.getBoundingClientRect(), raspon = r.height - innerHeight;
+  var r = uvod.getBoundingClientRect(), raspon = r.height - innerHeight*2;
   var p = raspon>0 ? clamp(-r.top/raspon,0,1) : 0;
   if(!smanjeno){
     var pk = clamp((p-.04)/.2,0,1);
@@ -851,17 +873,77 @@ function okvir(){
     citat.style.visibility = pc<=0 ? "hidden" : "visible";
     var sk = 1.12 - .12*clamp((p-.1)/.7,0,1);
     slike.forEach(function(im){ im.style.setProperty("--s", sk.toFixed(4)); });
-    var r2 = sto.getBoundingClientRect(), raspon2 = r2.height - innerHeight;
+    var r2 = sto.getBoundingClientRect(), raspon2 = r2.height - innerHeight*2;
     var p2 = raspon2>0 ? clamp((-r2.top + innerHeight*.35)/(raspon2+innerHeight*.2),0,1) : 1;
     var koliko = Math.round(p2*rs.length*1.08);
     rs.forEach(function(s,i){ s.classList.toggle("u", i < koliko); });
   }
-  traka.classList.toggle("vidljiva", r.bottom < innerHeight*.6);
+  traka.classList.toggle("vidljiva", r.bottom < innerHeight*1.6);
+  if(!smanjeno) pokrivanje();
 }
+/* ---------- slaganje: ljepljenje visokih sekcija i pokrivanje prethodne ---------- */
+var slozene = $$(".slozi");
+function vrhovi(){ slozene.forEach(function(el){ el.style.top = Math.min(0, innerHeight - el.offsetHeight)+"px"; }); }
+var slojevi = [[$(".pozornica"), sto],[$(".sto .ljepilo"), slozene[0]]];
+slozene.forEach(function(el,i){ if(slozene[i+1]) slojevi.push([el, slozene[i+1]]); });
+function pokrivanje(){
+  var ih = innerHeight;
+  slojevi.forEach(function(par){
+    var el = par[0], c = clamp(1 - par[1].getBoundingClientRect().top/ih, 0, 1);
+    if(c <= 0){ if(el.style.transform){ el.style.transform = ""; el.style.removeProperty("--pokriv"); } return; }
+    var top = el.getBoundingClientRect().top;
+    el.style.transformOrigin = "50% "+Math.round(-top + ih/2)+"px";
+    el.style.transform = "scale("+(1 - c*.06).toFixed(4)+")";
+    el.style.setProperty("--pokriv", c.toFixed(3));
+  });
+}
+if(!smanjeno){
+  vrhovi();
+  if("ResizeObserver" in window){ var ro = new ResizeObserver(function(){ vrhovi(); }); slozene.forEach(function(el){ ro.observe(el); }); }
+}
+
+/* ---------- otkrivanje elemenata ---------- */
+var CILJ = ".glava > *, .list, .dogadaji li, .sljedece, .radionica, .tjedan .dan, .napomena, .kasnije > div, .trak-foto figure, .jelovnik .filteri, .kucica, .dan-v, .izvor, .podnozje .vrh > *, .stupci > div";
+var io = null;
+if(!smanjeno && "IntersectionObserver" in window){
+  io = new IntersectionObserver(function(unosi){
+    var vidljivi = unosi.filter(function(u){ return u.isIntersecting; }).map(function(u){ return u.target; });
+    vidljivi.sort(function(a,b){ var x = a.getBoundingClientRect(), y = b.getBoundingClientRect(); return (x.top-y.top) || (x.left-y.left); });
+    vidljivi.forEach(function(el,i){
+      var d = Math.min(i*70, 560)+"ms";
+      var im = el.classList.contains("otkrij-sliku") ? el.querySelector("img") : null;
+      el.style.transitionDelay = d; if(im) im.style.transitionDelay = d;
+      el.classList.add("u"); io.unobserve(el);
+      setTimeout(function(){ el.style.transitionDelay = ""; if(im) im.style.transitionDelay = ""; }, 1800);
+    });
+  }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
+}
+function promatraj(){
+  if(!io) return;
+  $$(CILJ).forEach(function(el){
+    if(el.classList.contains("u")) return;
+    el.classList.add("otkrij");
+    if(el.matches(".radionica, .trak-foto figure")) el.classList.add("otkrij-sliku");
+    io.observe(el);
+  });
+}
+promatraj();
+
+/* ---------- glatko skrolanje ---------- */
+if(!smanjeno && window.Lenis){
+  var lenis = new Lenis({lerp:.09, smoothWheel:true});
+  (function petlja(t){ lenis.raf(t); requestAnimationFrame(petlja); })(performance.now());
+  document.addEventListener("click", function(e){
+    var a = e.target.closest('a[href^="#"]'); if(!a) return;
+    var cilj = document.getElementById(a.getAttribute("href").slice(1)); if(!cilj) return;
+    e.preventDefault(); lenis.scrollTo(cilj, {duration:1.4});
+  });
+}
+
 slozi();
 addEventListener("scroll", function(){ if(!ceka){ ceka = true; requestAnimationFrame(okvir); } }, {passive:true});
 var sirina = innerWidth;
-addEventListener("resize", function(){ if(Math.abs(innerWidth-sirina)>40){ sirina = innerWidth; slozi(); } okvir(); });
+addEventListener("resize", function(){ if(Math.abs(innerWidth-sirina)>40){ sirina = innerWidth; slozi(); } if(!smanjeno) vrhovi(); okvir(); });
 okvir();
 })();
 </script>
