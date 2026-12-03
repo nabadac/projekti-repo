@@ -33,7 +33,7 @@ node video-generator/make-video.mjs --url http://localhost:8080/sites/zdd-zagreb
 | `--title` | Naslov iznad kartice, npr. `"Redizajn #3 · konzum.hr"`. |
 | `--disclaimer` | Sitni tekst ispod kartice. Zadano je „Neslužbeni koncept redizajna“, a `""` ga isključuje. |
 | `--duration` | Ciljano trajanje (zadano 22 s). |
-| `--sections` | Točno ove sekcije, ovim redom (CSS selektori), npr. `".intro,.winter,.menus,footer"`. |
+| `--sections` | Točno ove stanice, ovim redom: CSS selektor (`".winter"`), selektor s pomakom (`".menus+800"`) ili pozicija u px (`"1750"`). Dodatak `@s` zadaje trajanje skrola do stanice, npr. `"1750@2.8"`, za animacije vezane uz skrol (zastori, otkrivanje teksta). |
 | `--skip` | Preskoči ove sekcije, npr. `".crew"`. |
 | `--no-hover` | Ne prelazi mišem preko elemenata. Zadano miš u svakoj pauzi prijeđe preko elemenata s `:hover` efektom. |
 | `--no-cursor` | Ne crtaj kursor u videu. |

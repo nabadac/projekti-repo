@@ -25,7 +25,9 @@ Opcije:
   --width <px> --height <px>  Veličina preglednika (zadano: 1600x1000)
   --hold <s>                Pauza na vrhu stranice prije prvog skrola (zadano: 2.2)
   --max-scroll <px>         Koliko duboko skrolati (zadano: cijela stranica)
-  --sections <sel,sel,…>    Točno ove sekcije, ovim redom (CSS selektori, npr. ".intro,.winter,footer")
+  --sections <sel,sel,…>    Točno ove stanice, ovim redom. Svaka je CSS selektor (".winter"), selektor s
+                            pomakom (".menus+800") ili pozicija u px ("2200"); "@s" zadaje trajanje skrola
+                            do nje, npr. "2200@3" (sporo, za animacije vezane uz skrol)
   --skip <sel,sel,…>        Preskoči ove sekcije (CSS selektori, npr. ".crew")
   --no-hover                Ne prelazi mišem preko elemenata u pauzama
   --no-cursor               Ne crtaj kursor u videu
@@ -197,7 +199,13 @@ async function record(a, tmp) {
     const vh = innerHeight, vw = innerWidth;
     const top = (el) => el.getBoundingClientRect().top + scrollY;
     if (sections) { // točan popis, točan redoslijed
-      window.__snap = sections.map((q) => document.querySelector(q)).filter(Boolean);
+      window.__snap = sections.map((spec) => {
+        const [where, secs] = spec.split('@');
+        const m = where.match(/^(.*?)(?:\+(\d+))?$/);
+        if (/^\d+$/.test(where)) return { px: Number(where), secs: Number(secs) || 0 };
+        const el = document.querySelector(m[1]);
+        return el && { el, off: Number(m[2] || 0), secs: Number(secs) || 0 };
+      }).filter(Boolean);
       return window.__snap.length;
     }
     const cands = [...new Set(document.querySelectorAll('section, footer, main > *, body > *'))]
@@ -211,7 +219,7 @@ async function record(a, tmp) {
     let chosen = uniq;
     if (uniq.length > maxSteps) // ravnomjerno, uvijek sa zadnjom (kraj stranice)
       chosen = Array.from({ length: maxSteps }, (_, i) => uniq[Math.round((i + 1) * uniq.length / maxSteps) - 1]);
-    window.__snap = chosen.map((c) => c.el);
+    window.__snap = chosen.map((c) => ({ el: c.el, off: 0, secs: 0 }));
     return chosen.length;
   }, { depth, maxSteps, sections: a.sections?.split(',').map((x) => x.trim()).filter(Boolean),
     skip: a.skip?.split(',').map((x) => x.trim()).filter(Boolean) });
@@ -220,11 +228,28 @@ async function record(a, tmp) {
   const fallbackSteps = Math.max(1, Math.min(maxSteps, Math.ceil(depth / (a.height * 0.85))));
   const nSteps = steps || fallbackSteps;
   const targetAt = async (s) => steps
-    ? page.evaluate(({ s, depth }) => Math.round(Math.min(depth, window.__snap[s].getBoundingClientRect().top + scrollY)), { s, depth })
+    ? page.evaluate(({ s, depth }) => {
+        const t = window.__snap[s];
+        return Math.round(Math.min(depth, t.el ? t.el.getBoundingClientRect().top + scrollY + t.off : t.px));
+      }, { s, depth })
     : Math.round((s + 1) * depth / nSteps);
-  const hold = Math.max(0.6, (a.duration - a.hold - endHold - nSteps * moveS) / Math.max(1, nSteps - 1));
+  const moves = steps
+    ? (await page.evaluate(() => window.__snap.map((t) => t.secs))).map((x) => x || moveS)
+    : Array(nSteps).fill(moveS);
+  const totalMove = moves.reduce((x, y) => x + y, 0);
+  const hold = Math.max(0.6, (a.duration - a.hold - endHold - totalMove) / Math.max(1, nSteps - 1));
   const start = Date.now();
 
+  // čekaj dok se scrollY ne prestane mijenjati (najviše 1.5 s)
+  const settle = async () => {
+    const t0 = Date.now(); let last = -1, same = 0;
+    while (Date.now() - t0 < 1500) {
+      const y = await page.evaluate(() => scrollY);
+      same = Math.abs(y - last) < 0.5 ? same + 1 : 0; last = y;
+      if (same >= 3) return;
+      await sleep(40);
+    }
+  };
   await hoverFor(a.hold * 1000);
   for (let s = 0; s < nSteps; s++) {
     const target = await targetAt(s); // mjeri se uživo (lazy slike mogu pomaknuti raspored)
@@ -233,7 +258,7 @@ async function record(a, tmp) {
     const t0 = Date.now();
     let sent = 0;
     for (;;) {
-      const p = Math.min(1, (Date.now() - t0) / (moveS * 1000));
+      const p = Math.min(1, (Date.now() - t0) / (moves[s] * 1000));
       const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
       const want = Math.round(dist * eased);
       if (want !== sent) await page.mouse.wheel(0, want - sent);
@@ -241,11 +266,14 @@ async function record(a, tmp) {
       if (p >= 1) break;
       await sleep(12);
     }
-    // dotjeraj ako je stranica (smooth scroll, Lenis, lazy sadržaj) stala malo pored cilja
-    await sleep(250);
+    // dotjeraj ako je stranica (smooth scroll, Lenis, lazy sadržaj) stala malo pored cilja.
+    // Prvo pričekaj da se skrol smiri: Lenis kasni za kotačićem, a rano mjerenje daje pretjeranu korekciju.
+    const tFix = Date.now();
+    await settle();
     const off = (await targetAt(s)) - await page.evaluate(() => scrollY);
-    if (Math.abs(off) > 2) await page.mouse.wheel(0, off);
-    await hoverFor((s === nSteps - 1 ? endHold : hold) * 1000 - 250);
+    if (Math.abs(off) > 2) { await page.mouse.wheel(0, off); await settle(); }
+    if (process.env.DEBUG) console.log(`  korak ${s + 1}/${nSteps}: cilj ${await targetAt(s)}, korekcija ${Math.round(off)}, scrollY ${Math.round(await page.evaluate(() => scrollY))}`);
+    await hoverFor(Math.max(300, (s === nSteps - 1 ? endHold : hold) * 1000 - (Date.now() - tFix)));
   }
   // zadnja sličica do kraja
   const recorded = (Date.now() - start) / 1000;
