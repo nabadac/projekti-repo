@@ -33,6 +33,7 @@ Opcije:
   --no-cursor               Ne crtaj kursor u videu
   --npm-dir <mapa>          Mapa s node_modules: zahtjevi za cdn.jsdelivr.net/npm/... i
                             unpkg.com/... poslužuju se lokalno (kad je CDN blokiran)
+  --realtime                Snimaj u stvarnom vremenu (screencast) umjesto sličicu po sličicu
   --keep                    Zadrži privremene datoteke
 `;
 
@@ -43,6 +44,7 @@ function parseArgs(argv) {
     const k = argv[i];
     if (k === '--help' || k === '-h') { console.log(HELP); process.exit(0); }
     if (k === '--keep') { a.keep = true; continue; }
+    if (k === '--realtime') { a.realtime = true; continue; }
     if (k === '--no-hover') { a.hover = false; continue; }
     if (k === '--no-cursor') { a.cursor = false; continue; }
     if (!k.startsWith('--')) throw new Error(`Nepoznat argument: ${k}`);
@@ -63,6 +65,73 @@ function ff(args, label) {
 
 // require() nalazi i lokalni (npm i) i globalno instalirani Playwright
 const { chromium } = createRequire(import.meta.url)('playwright');
+
+// Virtualni sat u stranici: nakon freeze() vrijeme teče samo kroz step(ms)
+const VIRTUAL_TIME_SCRIPT = `(() => {
+  const realRaf = window.requestAnimationFrame.bind(window), realCaf = window.cancelAnimationFrame.bind(window);
+  const realST = window.setTimeout.bind(window), realCT = window.clearTimeout.bind(window);
+  const realSI = window.setInterval.bind(window), realCI = window.clearInterval.bind(window);
+  const realPerf = performance.now.bind(performance), RealDate = Date, realDateNow = Date.now.bind(Date);
+  let frozen = false, vt = 0, epoch = 0, rafQ = new Map(), id = 1e7;
+  const timers = new Map(), owned = new WeakSet();
+  performance.now = () => (frozen ? vt : realPerf());
+  function VDate(...args) {
+    const now = frozen ? vt + epoch : realDateNow();
+    if (!new.target) return new RealDate(now).toString();
+    return args.length ? new RealDate(...args) : new RealDate(now);
+  }
+  VDate.prototype = RealDate.prototype;
+  VDate.now = () => (frozen ? Math.floor(vt + epoch) : realDateNow());
+  VDate.parse = RealDate.parse; VDate.UTC = RealDate.UTC;
+  window.Date = VDate;
+  window.requestAnimationFrame = (cb) => { if (!frozen) return realRaf(cb); rafQ.set(++id, cb); return id; };
+  window.cancelAnimationFrame = (i) => { if (!rafQ.delete(i)) realCaf(i); };
+  window.setTimeout = (fn, d, ...args) => {
+    if (!frozen) return realST(fn, d, ...args);
+    timers.set(++id, { fn, args, due: vt + Math.max(0, +d || 0) }); return id;
+  };
+  window.clearTimeout = (i) => { if (!timers.delete(i)) realCT(i); };
+  window.setInterval = (fn, d, ...args) => {
+    if (!frozen) return realSI(fn, d, ...args);
+    const iv = Math.max(1, +d || 0); timers.set(++id, { fn, args, due: vt + iv, iv }); return id;
+  };
+  window.clearInterval = (i) => { if (!timers.delete(i)) realCI(i); };
+  const run = (f, ...x) => { try { if (typeof f === 'function') f(...x); } catch (e) { console.error(e); } };
+  window.__vt = {
+    freeze() { if (frozen) return; vt = realPerf(); epoch = realDateNow() - vt; frozen = true; },
+    // pričekaj pravi frame (skrol eventovi, IntersectionObserver), zatim pomakni sat
+    step(ms) {
+      return new Promise((resolve) => realRaf(() => {
+        const end = vt + ms;
+        for (;;) {
+          let nx = null;
+          for (const e of timers) if (e[1].due <= end && (!nx || e[1].due < nx[1].due)) nx = e;
+          if (!nx) break;
+          const [k, t] = nx; vt = Math.max(vt, t.due);
+          if (t.iv) t.due += t.iv; else timers.delete(k);
+          run(t.fn, ...t.args);
+        }
+        vt = end;
+        for (const an of document.getAnimations()) {
+          if (!owned.has(an)) {
+            if (an.playState !== 'running') continue;
+            // nova animacija (npr. hover tranzicija) kreće od početka, ne od stvarnog vremena snimanja
+            owned.add(an); an.pause(); an.currentTime = 0;
+          }
+          if (an.playState === 'finished' || an.playState === 'idle') continue;
+          try {
+            const t = (an.currentTime || 0) + ms * (an.playbackRate || 1);
+            const ct = an.effect && an.effect.getComputedTiming();
+            if (ct && isFinite(ct.endTime) && t >= ct.endTime) an.finish(); else an.currentTime = t;
+          } catch (e) {}
+        }
+        const q = rafQ; rafQ = new Map();
+        for (const cb of q.values()) run(cb, vt);
+        resolve();
+      }));
+    },
+  };
+})();`;
 
 // Kursor nacrtan u stranici (headless screencast ne prikazuje pravi kursor)
 const CURSOR_SCRIPT = `(() => {
@@ -123,11 +192,15 @@ function pickHoverTargets(n) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const W = 1080, H = 1920, FPS = 60;
 
-// ---------- 1. Snimanje stranice (CDP screencast = oštre sličice) ----------
+// ---------- 1. Snimanje stranice ----------
+// Zadano: virtualno vrijeme. Sat stranice (Date, performance.now, setTimeout, requestAnimationFrame,
+// CSS animacije i tranzicije) pomiče se točno 1/60 s po sličici, a sličica se snima tek kad je
+// spremna. Nijedna sličica ne fali, koliko god stroj bio spor. --realtime: stari način (screencast).
 async function record(a, tmp) {
   const url = /^https?:|^file:/.test(a.url) ? a.url : pathToFileURL(path.resolve(a.url)).href;
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: a.width, height: a.height } });
+  const virtual = !a.realtime;
 
   if (a.npmDir) {
     const nm = path.resolve(a.npmDir, 'node_modules');
@@ -139,60 +212,98 @@ async function record(a, tmp) {
     });
   }
 
+  if (virtual) await page.addInitScript(VIRTUAL_TIME_SCRIPT);
   if (a.cursor) await page.addInitScript(CURSOR_SCRIPT);
   await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
   await page.evaluate(() => document.fonts?.ready);
   await sleep(1500); // pusti intro animacije da se smire
 
-  const frames = [];
   const dir = path.join(tmp, 'frames');
   fs.mkdirSync(dir);
   const cdp = await page.context().newCDPSession(page);
-  cdp.on('Page.screencastFrame', async ({ data, metadata, sessionId }) => {
-    const f = path.join(dir, `${String(frames.length).padStart(5, '0')}.jpg`);
-    fs.writeFileSync(f, Buffer.from(data, 'base64'));
-    frames.push({ f, t: metadata.timestamp });
-    cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => {});
-  });
-  // Miš: glatki pokreti po stvarnom vremenu (stranica vidi hover, kursor se crta u videu)
+
+  // ---- sat: isti tijek snimanja radi u virtualnom i u stvarnom vremenu ----
+  const DT = 1000 / FPS;
+  let frameNo = 0;
+  const shots = [];           // realtime: { f, t }
+  let clk;
+  if (virtual) {
+    await page.addStyleTag({ content: 'html,body{scroll-behavior:auto!important}' });
+    await page.evaluate(() => window.__vt.freeze());
+    let vnow = 0;
+    clk = {
+      now: () => vnow,
+      // jedna sličica: pusti preglednik da obradi skrol/miš, pomakni sat, snimi
+      tick: async () => {
+        await page.evaluate((dt) => window.__vt.step(dt), DT);
+        const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 90, optimizeForSpeed: true });
+        fs.writeFileSync(path.join(dir, `${String(frameNo++).padStart(5, '0')}.jpg`), Buffer.from(data, 'base64'));
+        vnow += DT;
+      },
+      scrollTo: (y) => page.evaluate((y) => window.scrollTo(0, y), y),
+    };
+  } else {
+    const t0 = Date.now();
+    cdp.on('Page.screencastFrame', async ({ data, metadata, sessionId }) => {
+      const f = path.join(dir, `${String(shots.length).padStart(5, '0')}.jpg`);
+      fs.writeFileSync(f, Buffer.from(data, 'base64'));
+      shots.push({ f, t: metadata.timestamp });
+      cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => {});
+    });
+    let sent = 0;
+    clk = {
+      now: () => Date.now() - t0,
+      tick: () => sleep(12),
+      // kotačić miša (radi i s Lenisom koji ga presreće)
+      scrollTo: async (y) => {
+        const cur = await page.evaluate(() => scrollY);
+        const want = Math.round(y - cur);
+        if (want) await page.mouse.wheel(0, want);
+        sent += want;
+      },
+    };
+  }
+  const wait = async (ms) => { const end = clk.now() + ms; while (clk.now() < end) await clk.tick(); };
+  const ease = (p) => -(Math.cos(Math.PI * p) - 1) / 2; // easeInOutSine: mekši start i kraj
+
+  // Miš: glatki pokreti (stranica vidi hover, kursor se crta u videu)
   let mx = a.width * 0.62, my = a.height * 0.58;
   await page.mouse.move(mx, my);
   const glide = async (x, y, ms) => {
-    const x0 = mx, y0 = my, t0 = Date.now();
+    const x0 = mx, y0 = my, t0 = clk.now();
     for (;;) {
-      const p = Math.min(1, (Date.now() - t0) / ms);
-      const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-      mx = x0 + (x - x0) * e; my = y0 + (y - y0) * e;
+      const p = Math.min(1, (clk.now() - t0) / ms);
+      mx = x0 + (x - x0) * ease(p); my = y0 + (y - y0) * ease(p);
       await page.mouse.move(mx, my);
       if (p >= 1) break;
-      await sleep(14);
+      await clk.tick();
     }
   };
   // U pauzi pređi mišem preko elemenata vidljive sekcije koji imaju :hover efekt
   const hoverFor = async (ms) => {
-    const end = Date.now() + ms;
-    if (!a.hover || ms < 900) return sleep(ms);
-    const n = Math.max(1, Math.min(4, Math.floor(ms / 1000)));
+    const end = clk.now() + ms;
+    if (!a.hover || ms < 1000) return wait(ms);
+    const n = Math.max(1, Math.min(3, Math.floor(ms / 1100)));
     const pts = await page.evaluate(pickHoverTargets, n);
     for (const [x, y] of pts) {
-      const left = end - Date.now();
-      if (left < 500) break;
-      await glide(x, y, Math.min(650, left * 0.45));
-      await sleep(Math.max(0, Math.min(500, (end - Date.now()) / Math.max(1, pts.length))));
+      const left = end - clk.now();
+      if (left < 700) break;
+      await glide(x, y, Math.min(850, left * 0.5));
+      await wait(Math.max(0, Math.min(550, (end - clk.now() - 500) / Math.max(1, pts.length))));
     }
     // makni miš u prazan dio da se hover ugasi prije skrola
-    if (end - Date.now() > 400) await glide(a.width * 0.94, my, 350);
-    await sleep(Math.max(0, end - Date.now()));
+    if (end - clk.now() > 500) await glide(a.width * 0.94, my, Math.min(600, end - clk.now() - 100));
+    await wait(Math.max(0, end - clk.now()));
   };
-  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: a.width, maxHeight: a.height, everyNthFrame: 1 });
+  if (!virtual) await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 80, maxWidth: a.width, maxHeight: a.height, everyNthFrame: 1 });
 
-  // Plan skrolanja: N koraka po ~85% visine, ravnomjerno raspoređeno kroz trajanje
+  // Plan skrolanja
   const total = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - innerHeight);
   const depth = Math.max(0, Math.min(total, a.maxScroll ?? total));
-  const moveS = 1.1;
-  const endHold = 1.6;
-  // Broj koraka tako da svaki (skrol + pauza) traje barem ~2.6 s
-  const maxSteps = Math.max(1, Math.floor((a.duration - a.hold - endHold + 1.5) / 2.6));
+  const moveS = 1.5;
+  const endHold = 1.8;
+  // Broj koraka tako da svaki (skrol + pauza) traje barem ~3 s
+  const maxSteps = Math.max(1, Math.floor((a.duration - a.hold - endHold + 1.5) / 3));
   // Skrol se zaustavlja točno na vrhu sekcije (section/footer/djeca od main i body),
   // da u kadru ne ostane komad prethodne sekcije. Kod duge stranice neke se sekcije preskaču.
   const steps = await page.evaluate(({ depth, maxSteps, sections, skip }) => {
@@ -237,60 +348,57 @@ async function record(a, tmp) {
     ? (await page.evaluate(() => window.__snap.map((t) => t.secs))).map((x) => x || moveS)
     : Array(nSteps).fill(moveS);
   const totalMove = moves.reduce((x, y) => x + y, 0);
-  const hold = Math.max(0.6, (a.duration - a.hold - endHold - totalMove) / Math.max(1, nSteps - 1));
-  const start = Date.now();
+  const hold = Math.max(0.8, (a.duration - a.hold - endHold - totalMove) / Math.max(1, nSteps - 1));
 
-  // čekaj dok se scrollY ne prestane mijenjati (najviše 1.5 s)
+  // čekaj dok se scrollY ne prestane mijenjati (Lenis u stvarnom vremenu kasni za kotačićem)
   const settle = async () => {
-    const t0 = Date.now(); let last = -1, same = 0;
-    while (Date.now() - t0 < 1500) {
+    const t0 = clk.now(); let last = -1, same = 0;
+    while (clk.now() - t0 < 1500) {
       const y = await page.evaluate(() => scrollY);
       same = Math.abs(y - last) < 0.5 ? same + 1 : 0; last = y;
       if (same >= 3) return;
-      await sleep(40);
+      await (virtual ? clk.tick() : sleep(40));
     }
   };
+
   await hoverFor(a.hold * 1000);
   for (let s = 0; s < nSteps; s++) {
     const target = await targetAt(s); // mjeri se uživo (lazy slike mogu pomaknuti raspored)
-    const dist = target - await page.evaluate(() => scrollY);
-    // Kotačić miša s ease-in-out po stvarnom vremenu — radi i s Lenisom/GSAP ScrollTriggerom
-    const t0 = Date.now();
-    let sent = 0;
+    const y0 = await page.evaluate(() => scrollY);
+    const t0 = clk.now();
     for (;;) {
-      const p = Math.min(1, (Date.now() - t0) / (moves[s] * 1000));
-      const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      const want = Math.round(dist * eased);
-      if (want !== sent) await page.mouse.wheel(0, want - sent);
-      sent = want;
+      const p = Math.min(1, (clk.now() - t0) / (moves[s] * 1000));
+      await clk.scrollTo(y0 + (target - y0) * ease(p));
       if (p >= 1) break;
-      await sleep(12);
+      await clk.tick();
     }
-    // dotjeraj ako je stranica (smooth scroll, Lenis, lazy sadržaj) stala malo pored cilja.
-    // Prvo pričekaj da se skrol smiri: Lenis kasni za kotačićem, a rano mjerenje daje pretjeranu korekciju.
-    const tFix = Date.now();
+    // dotjeraj ako je stranica stala malo pored cilja (lazy sadržaj, Lenis)
+    const tFix = clk.now();
     await settle();
     const off = (await targetAt(s)) - await page.evaluate(() => scrollY);
-    if (Math.abs(off) > 2) { await page.mouse.wheel(0, off); await settle(); }
+    if (Math.abs(off) > 2) { await clk.scrollTo(await targetAt(s)); await settle(); }
     if (process.env.DEBUG) console.log(`  korak ${s + 1}/${nSteps}: cilj ${await targetAt(s)}, korekcija ${Math.round(off)}, scrollY ${Math.round(await page.evaluate(() => scrollY))}`);
-    await hoverFor(Math.max(300, (s === nSteps - 1 ? endHold : hold) * 1000 - (Date.now() - tFix)));
+    await hoverFor(Math.max(300, (s === nSteps - 1 ? endHold : hold) * 1000 - (clk.now() - tFix)));
   }
-  // zadnja sličica do kraja
-  const recorded = (Date.now() - start) / 1000;
-  await cdp.send('Page.stopScreencast');
-  await sleep(200);
+  const recorded = clk.now() / 1000;
+  if (!virtual) { await cdp.send('Page.stopScreencast'); await sleep(200); }
   await browser.close();
-  if (frames.length < 2) throw new Error('Screencast nije uhvatio sličice');
 
-  // concat lista s trajanjem svake sličice (stranica šalje sličice samo kad se nešto promijeni)
-  const t0 = frames[0].t;
-  const endT = t0 + recorded;
-  const list = frames.map((fr, i) => {
-    const next = i + 1 < frames.length ? frames[i + 1].t : endT;
-    return `file '${fr.f}'\nduration ${Math.max(0.001, next - fr.t).toFixed(4)}`;
-  }).join('\n') + `\nfile '${frames.at(-1).f}'\n`;
-  fs.writeFileSync(path.join(tmp, 'frames.txt'), list);
   const site = path.join(tmp, 'site.mp4');
+  if (virtual) {
+    ff(['-framerate', String(FPS), '-i', path.join(dir, '%05d.jpg'),
+      '-vf', `scale=${a.width}:${a.height}:flags=lanczos,format=yuv420p`,
+      '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', site], 'sastavljanje snimke');
+    return { site, seconds: frameNo / FPS };
+  }
+  if (shots.length < 2) throw new Error('Screencast nije uhvatio sličice');
+  // concat lista s trajanjem svake sličice (stranica šalje sličice samo kad se nešto promijeni)
+  const st0 = shots[0].t, endT = st0 + recorded;
+  const list = shots.map((fr, i) => {
+    const next = i + 1 < shots.length ? shots[i + 1].t : endT;
+    return `file '${fr.f}'\nduration ${Math.max(0.001, next - fr.t).toFixed(4)}`;
+  }).join('\n') + `\nfile '${shots.at(-1).f}'\n`;
+  fs.writeFileSync(path.join(tmp, 'frames.txt'), list);
   ff(['-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'frames.txt'),
     '-vf', `fps=${FPS},scale=${a.width}:${a.height}:flags=lanczos,format=yuv420p`,
     '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', site], 'sastavljanje snimke');

@@ -38,6 +38,7 @@ node video-generator/make-video.mjs --url http://localhost:8080/sites/zdd-zagreb
 | `--no-hover` | Ne prelazi mišem preko elemenata. Zadano miš u svakoj pauzi prijeđe preko elemenata s `:hover` efektom. |
 | `--no-cursor` | Ne crtaj kursor u videu. |
 | `--max-scroll` | Koliko px duboko skrolati, za kraći video koji pokazuje samo vrh stranice. |
+| `--realtime` | Stari način snimanja (screencast u stvarnom vremenu). Zadano se snima sličicu po sličicu u virtualnom vremenu: sat stranice, animacije i tranzicije pomiču se točno 1/60 s po sličici, pa video nema trzaja ni na sporom računalu. |
 | `--width`/`--height` | Veličina preglednika (zadano 1600×1000). |
 
 ## Savjeti za izgled kao u referenci
